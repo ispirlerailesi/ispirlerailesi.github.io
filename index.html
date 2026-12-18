@@ -3,59 +3,459 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>İspirler Ailesi Soy Ağacı</title>
+  <title>İspirler Ailesi — Soy Ağacı Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, sans-serif; margin: 24px; background: #111; color: #f3f3f3; }
-    .card { border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #1b1b1b; }
-    .muted { color: #aaa; font-size: 14px; }
-    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; }
-    button { cursor: pointer; }
+    :root {
+      --bg: #0D2B1D;
+      --panel: #133324;
+      --card: #1C3A2B;
+      --line: rgba(212, 175, 55, 0.36);
+      --line-strong: #D4AF37;
+      --text: #F4F1E6;
+      --muted: #B8C7BD;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --accent: #7EC49A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 43, 29, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+    }
+    h1, h2, h3 {
+      font-family: "Cinzel", Georgia, serif;
+      letter-spacing: 0.04em;
+      margin: 0;
+      color: var(--gold);
+    }
+    h1 { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, button, textarea {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    button:hover { border-color: var(--gold); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, #E2C35A, #B89124);
+      color: #0D2B1D;
+      border-color: var(--gold);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 16px 0;
+    }
+    @media (max-width: 720px) {
+      .hero-strip { grid-template-columns: 1fr; }
+    }
+    .visual-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      aspect-ratio: 16 / 6;
+      min-height: 132px;
+    }
+    .visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.92;
+    }
+    .visual-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 14px;
+      background: linear-gradient(to top, rgba(13, 43, 29, 0.92), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .visual-caption strong {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 14px;
+      padding: 14px 16px 24px;
+      min-height: calc(100vh - 220px);
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .canvas {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      overflow: auto;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    .tree ul {
+      padding-top: 24px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding-left: 0;
+    }
+    .tree li {
+      float: left;
+      text-align: center;
+      list-style-type: none;
+      position: relative;
+      padding: 24px 10px 0 10px;
+    }
+    .tree li::before, .tree li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid var(--line);
+      width: 50%;
+      height: 24px;
+    }
+    .tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid var(--line);
+    }
+    .tree li:only-child::after, .tree li:only-child::before { display: none; }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:last-child::before {
+      border-right: 2px solid var(--line);
+      border-radius: 0 12px 0 0;
+    }
+    .tree li:first-child::after { border-radius: 12px 0 0 0; }
+    .tree ul ul::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid var(--line);
+      width: 0;
+      height: 24px;
+    }
+    .node {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 176px;
+      max-width: 220px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .node:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .node.active {
+      border-color: var(--gold-strong);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+    }
+    .node.match {
+      border-color: var(--accent);
+      background: #234736;
+    }
+    .code {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .name { font-size: 15px; font-weight: 700; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      width: fit-content;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .box h2, .box h3 { font-size: 15px; }
+    .small { font-size: 12px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
 <body>
-  <h1>İspirler Ailesi Soy Ağacı</h1>
-  <p class="muted">Dondurulmuş kök kayıtlar (K-GOK-001, K-KSP-001/002/003) ve tarayıcı içi taslaklar.</p>
+  <header>
+    <div class="brand">
+      <img src="ref_8db612dc.png" alt="İspirler Ailesi logosu" onerror="this.style.display='none'" />
+      <div>
+        <h1>İspirler Ailesi</h1>
+        <div class="sub">Soy Ağacı Portalı · İspirler Altın Mührü</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="İsim veya kod ara..." />
+      <button onclick="exportJson()">JSON İndir</button>
+      <button onclick="resetData()">Sıfırla</button>
+    </div>
+  </header>
 
-  <div class="card">
-    <strong>Kök / Dondurulmuş Kayıtlar</strong>
-    <ul>
-      <li>K-GOK-001</li>
-      <li>K-KSP-001</li>
-      <li>K-KSP-002</li>
-      <li>K-KSP-003</li>
-    </ul>
-  </div>
+  <section class="hero-strip" aria-label="Portal görselleri">
+    <div class="visual-card">
+      <img src="3b86e1bd.jpeg" alt="İspirler Ailesi Soy Ağacı Portalı kapak görseli" onerror="this.parentElement.style.display='none'" />
+      <div class="visual-caption">
+        <strong>Portal Kapak Mührü</strong>
+        <span>Kök &amp; kuşak arşivi</span>
+      </div>
+    </div>
+    <div class="visual-card">
+      <img src="8a0dc17d.jpeg" alt="İspirler Ailesi kök kayıtlar şecere detayı" onerror="this.parentElement.style.display='none'" />
+      <div class="visual-caption">
+        <strong>Şecere Kök Hattı</strong>
+        <span>K-GOK-001 · K-KSP-001/002/003</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <strong>Bekleyen Taslak Ekle (localStorage)</strong><br /><br />
-    <input id="draftInput" placeholder="Örn: K-CUK-004 - Yeni kayıt" />
-    <button onclick="addDraft()">Ekle</button>
-    <ul id="draftList"></ul>
+  <div class="layout">
+    <main class="canvas">
+      <div id="treeRoot" class="tree"></div>
+    </main>
+
+    <aside>
+      <div id="detailBox" class="box">
+        <div class="small">Detay görmek için ağaçtan bir kişiye dokun.</div>
+      </div>
+
+      <div class="box">
+        <h3>Yeni Kişi / Taslak Ekle</h3>
+        <input id="pCode" placeholder="Kod (ör. K-CUK-004)" />
+        <input id="pName" placeholder="Ad Soyad" />
+        <input id="pYears" placeholder="Yıllar (ör. 1955 - 2020)" />
+        <select id="pParent"></select>
+        <textarea id="pNote" rows="2" placeholder="Not / memleket / eş bilgisi"></textarea>
+        <button class="primary" onclick="addPerson()">Ağaca Ekle</button>
+        <div class="small">Taslaklar bu cihazda <strong>localStorage</strong> içinde saklanır. Ortak yayına almak için <strong>JSON İndir</strong> ile alıp depodaki <code>SEED</code> dizisine ekleyebilirsin.</div>
+      </div>
+    </aside>
   </div>
 
   <script>
-    const KEY = "ispirler_pending_drafts_v1";
-    const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-    const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
-    function render() {
-      const ul = document.getElementById("draftList");
-      ul.innerHTML = "";
-      load().forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item + " (taslak)";
-        ul.appendChild(li);
-      });
+    const STORAGE_KEY = "ispirler_tree_v1";
+    const SEED = [
+      { id: "K-GOK-001", parentId: null, name: "Kök Kayıt (GÖK)", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
+      { id: "K-KSP-001", parentId: "K-GOK-001", name: "Kök Dal 1", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
+      { id: "K-KSP-002", parentId: "K-GOK-001", name: "Kök Dal 2", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
+      { id: "K-KSP-003", parentId: "K-GOK-001", name: "Kök Dal 3", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true }
+    ];
+
+    let people = loadPeople();
+    let selectedId = people[0]?.id || null;
+
+    function loadPeople() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(SEED);
+      } catch {
+        return structuredClone(SEED);
+      }
     }
-    function addDraft() {
-      const inp = document.getElementById("draftInput");
-      const val = inp.value.trim();
-      if (!val) return;
-      const d = load();
-      d.push(val);
-      save(d);
-      inp.value = "";
+
+    function savePeople() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const byParent = new Map();
+      people.forEach(p => {
+        const key = p.parentId || "__ROOT__";
+        if (!byParent.has(key)) byParent.set(key, []);
+        byParent.get(key).push(p);
+      });
+
+      function buildUl(parentKey) {
+        const list = byParent.get(parentKey) || [];
+        if (!list.length) return "";
+        const items = list.map(p => {
+          const isMatch = q && (p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+          const active = p.id === selectedId ? "active" : "";
+          const match = isMatch ? "match" : "";
+          const childHtml = buildUl(p.id);
+          return `
+            <li>
+              <div class="node ${active} ${match}" onclick="selectPerson('${escJs(p.id)}')">
+                <span class="code">${esc(p.id)}</span>
+                <span class="name">${esc(p.name)}</span>
+                <span class="meta">${esc(p.years || "Tarih yok")}</span>
+                <span class="badge">${p.frozen ? "Dondurulmuş" : "Taslak"}</span>
+              </div>
+              ${childHtml}
+            </li>
+          `;
+        }).join("");
+        return `<ul>${items}</ul>`;
+      }
+
+      document.getElementById("treeRoot").innerHTML = buildUl("__ROOT__");
+      renderDetail();
+      renderParentSelect();
+    }
+
+    function selectPerson(id) {
+      selectedId = id;
       render();
     }
+
+    function renderDetail() {
+      const box = document.getElementById("detailBox");
+      const p = people.find(x => x.id === selectedId);
+      if (!p) {
+        box.innerHTML = `<div class="small">Kayıt seçilmedi.</div>`;
+        return;
+      }
+      const parent = people.find(x => x.id === p.parentId);
+      const children = people.filter(x => x.parentId === p.id);
+      box.innerHTML = `
+        <div class="code">${esc(p.id)}</div>
+        <h2>${esc(p.name)}</h2>
+        <div class="small"><strong>Yıllar:</strong> ${esc(p.years || "-")}</div>
+        <div class="small"><strong>Üst Bağlantı:</strong> ${parent ? esc(parent.name + " (" + parent.id + ")") : "Kök"}</div>
+        <div class="small"><strong>Çocuklar:</strong> ${children.length ? children.map(c => esc(c.name)).join(", ") : "Yok"}</div>
+        <div class="small"><strong>Not:</strong> ${esc(p.note || "-")}</div>
+      `;
+    }
+
+    function renderParentSelect() {
+      const sel = document.getElementById("pParent");
+      const current = sel.value;
+      sel.innerHTML = people.map(p => `<option value="${esc(p.id)}">Üstü: ${esc(p.name)} (${esc(p.id)})</option>`).join("");
+      if (current && people.some(p => p.id === current)) sel.value = current;
+    }
+
+    function addPerson() {
+      const id = (document.getElementById("pCode").value.trim() || "T-" + Date.now().toString().slice(-4));
+      const name = document.getElementById("pName").value.trim();
+      const years = document.getElementById("pYears").value.trim();
+      const parentId = document.getElementById("pParent").value || null;
+      const note = document.getElementById("pNote").value.trim();
+      if (!name) return;
+      people.push({ id, parentId, name, years, note, frozen: false });
+      savePeople();
+      selectedId = id;
+      document.getElementById("pCode").value = "";
+      document.getElementById("pName").value = "";
+      document.getElementById("pYears").value = "";
+      document.getElementById("pNote").value = "";
+      render();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(people, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ispirler-soy-agaci.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      people = structuredClone(SEED);
+      selectedId = people[0]?.id || null;
+      render();
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function escJs(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
     render();
   </script>
 </body>
