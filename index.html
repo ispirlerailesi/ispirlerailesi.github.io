@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İspirler Ailesi Soy Ağacı</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #111; color: #f3f3f3; }
+    .card { border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #1b1b1b; }
+    .muted { color: #aaa; font-size: 14px; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>İspirler Ailesi Soy Ağacı</h1>
+  <p class="muted">Dondurulmuş kök kayıtlar (K-GOK-001, K-KSP-001/002/003) ve tarayıcı içi taslaklar.</p>
+
+  <div class="card">
+    <strong>Kök / Dondurulmuş Kayıtlar</strong>
+    <ul>
+      <li>K-GOK-001</li>
+      <li>K-KSP-001</li>
+      <li>K-KSP-002</li>
+      <li>K-KSP-003</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>Bekleyen Taslak Ekle (localStorage)</strong><br /><br />
+    <input id="draftInput" placeholder="Örn: K-CUK-004 - Yeni kayıt" />
+    <button onclick="addDraft()">Ekle</button>
+    <ul id="draftList"></ul>
+  </div>
+
+  <script>
+    const KEY = "ispirler_pending_drafts_v1";
+    const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+    const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+    function render() {
+      const ul = document.getElementById("draftList");
+      ul.innerHTML = "";
+      load().forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item + " (taslak)";
+        ul.appendChild(li);
+      });
+    }
+    function addDraft() {
+      const inp = document.getElementById("draftInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      const d = load();
+      d.push(val);
+      save(d);
+      inp.value = "";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
