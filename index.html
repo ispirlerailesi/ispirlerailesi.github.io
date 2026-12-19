@@ -1117,7 +1117,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     if(visibleChildren.length)node.children=visibleChildren;
     let result=node;
     if(!(parentsByChild.get(person.id)||[]).length){
-      (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="parent_of").forEach(item=>{const parent=buildPendingNode(item);parent.children=[result];result=parent;});
+      (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="parent_of").forEach(item=>{const parent=buildPendingNode(item);let target=parent;while(target.children?.length===1&&target.children[0].isPendingSuggestion&&target.children[0].relationshipType==="parent_of")target=target.children[0];target.children=[...(target.children||[]),result];result=parent;});
     }
     return result;
   }
