@@ -1094,6 +1094,16 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       .map(child => buildBranchNode(child, nextAncestors));
 
     const peopleInBranch = persons.filter(person => person.branch_id === branch.id);
+    // Aynı adla hem alt kol hem kişi kaydı varsa tek kart göster; kişi notunu
+    // kol ayrıntısında koru. (Örn. Göksun > Etbaş Mehmet İspir.)
+    const matchingBranchPerson = peopleInBranch.find(person =>
+      person.full_name.trim().toLocaleLowerCase("tr") === branch.name.trim().toLocaleLowerCase("tr")
+    );
+    const branchNote = [
+      branch.description,
+      matchingBranchPerson?.birth_place ? "Yerleşim: " + matchingBranchPerson.birth_place : "",
+      matchingBranchPerson?.notes || ""
+    ].filter(Boolean).join(" ");
     const pendingInBranch = pendingSuggestions
       .filter(item => (item.branch_id || personById.get(item.related_person_id)?.branch_id) === branch.id)
       .map(item => ({
@@ -1111,6 +1121,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
         isPendingSuggestion:true
       }));
     const personRoots = peopleInBranch.filter(person => {
+      if (matchingBranchPerson && person.id === matchingBranchPerson.id) return false;
       const parentIds = parentsByChild.get(person.id) || [];
       const hasParentInBranch = parentIds.some(parentId => {
         const parent = personById.get(parentId);
@@ -1134,7 +1145,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       id:"branch-" + branch.id, code:"KOL-" + branch.id.slice(-6),
       name:branch.name,
       type:branch.parent_id ? "Alt kol" : "Ana aile kolu",
-      note:branch.description || "",
+      note:branchNote,
       children:[...childBranches, ...personRoots.map(person => buildPerson(person)), ...pendingInBranch]
     };
   }
