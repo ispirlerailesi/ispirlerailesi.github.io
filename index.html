@@ -390,6 +390,15 @@ main {
 .pending-card .person-code,
 .pending-card .person-type {color:#81734f;}
 
+/* EŞLER: AYNI HİZADA, AYRI SOY DALI OLMADAN */
+.person-unit{display:flex;align-items:center;justify-content:center;gap:8px;}
+.spouse-stack{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;max-width:150px;}
+.spouse-chip{display:block;max-width:150px;padding:8px 11px;border:1px solid #c5a15b;border-radius:8px;background:#f4eddd;color:#354238;font-size:11px;font-weight:600;line-height:1.4;text-align:left;box-shadow:0 2px 7px #0000000a;}
+.spouse-chip small{display:block;margin-top:3px;color:#8a7a55;font-size:9px;font-weight:400;}
+.spouse-chip[role=button]{cursor:pointer;}
+.spouse-chip[role=button]:hover{background:#ebe0c8;border-color:#a98743;}
+@media(max-width:600px){.person-unit{gap:6px}.spouse-stack{max-width:125px}.spouse-chip{max-width:125px;padding:7px 8px;font-size:10px}}
+
 .person-code {
   display:block;
   margin-bottom:6px;
@@ -670,6 +679,7 @@ footer strong {
 <div class="admin-field"><label for="personNickname">Lakabı</label><input id="personNickname"></div>
 <div class="admin-field"><label for="personBranch">Aile kolu *</label><select id="personBranch" required></select></div>
 <div class="admin-field"><label for="personFather">Babası</label><select id="personFather"><option value="">Belirtilmedi</option></select></div>
+<div class="admin-field"><label for="personSpouses">Eşleri (birden fazla seçilebilir)</label><select id="personSpouses" multiple size="5" aria-describedby="spouseHelp"></select><small id="spouseHelp">Birden fazla eş seçmek için Ctrl (Mac'te ⌘) tuşunu basılı tutun.</small></div>
 <div class="admin-field"><label for="personBirth">Doğum tarihi</label><input id="personBirth" type="date"></div>
 <div class="admin-field"><label for="personDeath">Vefat tarihi</label><input id="personDeath" type="date"></div>
 <div class="admin-field"><label for="personPlace">Doğum / yerleşim yeri</label><input id="personPlace"></div></div>
@@ -1000,6 +1010,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   const parentsByChild = new Map();
   const childrenByParent = new Map();
   const spousesByPerson = new Map();
+  const spouseSecondaryIds = new Set();
 
   relationships.forEach(relation => {
     if (relation.relationship_type === "parent") {
@@ -1012,6 +1023,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     } else if (relation.relationship_type === "spouse") {
       const first = spousesByPerson.get(relation.person_id) || [];
       first.push(relation.related_person_id);
+      spouseSecondaryIds.add(relation.related_person_id);
       spousesByPerson.set(relation.person_id, first);
       const second = spousesByPerson.get(relation.related_person_id) || [];
       second.push(relation.person_id);
@@ -1032,8 +1044,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     nextAncestors.add(person.id);
     const parentNames = (parentsByChild.get(person.id) || [])
       .map(id => personById.get(id)?.full_name).filter(Boolean);
-    const spouseNames = (spousesByPerson.get(person.id) || [])
-      .map(id => personById.get(id)?.full_name).filter(Boolean);
+    const spouseIds = [...new Set(spousesByPerson.get(person.id) || [])];
+    const spouseRecords = spouseIds.map(id => personById.get(id)).filter(Boolean);
+    const spouseNames = spouseRecords.map(spouse => spouse.full_name);
     const notes = [];
     if (person.nickname) notes.push("Lakabı: " + person.nickname);
     if (person.notes) notes.push(person.notes);
@@ -1047,15 +1060,18 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       location:person.birth_place || "",
       father:parentNames.join(" ve "),
       spouse:spouseNames.join(", "),
+      spouses:spouseRecords.map(spouse => ({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),
       note:notes.join(" ")
     };
 
-    const childIds = [...new Set(childrenByParent.get(person.id) || [])];
-    const sameBranchChildren = childIds
+    const childIds = new Set(childrenByParent.get(person.id) || []);
+    spouseIds.forEach(spouseId => (childrenByParent.get(spouseId) || []).forEach(childId => childIds.add(childId)));
+    const sameBranchChildren = [...childIds]
       .map(id => personById.get(id))
       .filter(child => child && child.branch_id === person.branch_id);
     if (sameBranchChildren.length) {
-      node.children = sameBranchChildren.map(child => buildPerson(child, nextAncestors));
+      const coupleAncestors = new Set([...nextAncestors, ...spouseIds]);
+      node.children = sameBranchChildren.map(child => buildPerson(child, coupleAncestors));
     }
     return node;
   }
@@ -1095,10 +1111,13 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       }));
     const personRoots = peopleInBranch.filter(person => {
       const parentIds = parentsByChild.get(person.id) || [];
-      return !parentIds.some(parentId => {
+      const hasParentInBranch = parentIds.some(parentId => {
         const parent = personById.get(parentId);
         return parent && parent.branch_id === branch.id;
       });
+      const isDisplayedBesideSpouse = spouseSecondaryIds.has(person.id) &&
+        (spousesByPerson.get(person.id) || []).some(spouseId => personById.get(spouseId)?.branch_id === branch.id);
+      return !hasParentInBranch && !isDisplayedBesideSpouse;
     });
 
     return {
@@ -1259,6 +1278,7 @@ async function loadAdminData(){
  adminBranches=br.data||[];adminPeople=pe.data||[];adminRelationships=re.data||[];
  document.getElementById("personBranch").innerHTML='<option value="">Kol seçin</option>'+adminBranches.map(x=>'<option value="'+x.id+'">'+escAdmin(x.name)+'</option>').join("");
  document.getElementById("personFather").innerHTML='<option value="">Belirtilmedi</option>'+adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
+ document.getElementById("personSpouses").innerHTML=adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
  renderAdminPeople();renderAdminSuggestions(sg.data||[]);
  adminMessage("Supabase bağlantısı aktif · "+adminPeople.length+" kişi · "+adminBranches.length+" kol · "+(sg.data||[]).length+" bekleyen katkı.");
 }
@@ -1276,7 +1296,10 @@ function editAdminPerson(id){
  document.getElementById("personBirth").value=p.birth_date||"";document.getElementById("personDeath").value=p.death_date||"";
  document.getElementById("personPlace").value=p.birth_place||"";document.getElementById("personNotes").value=p.notes||"";
  const parent=adminRelationships.find(r=>r.related_person_id===id&&r.relationship_type==="parent");
- document.getElementById("personFather").value=parent?.person_id||"";document.getElementById("personForm").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("personFather").value=parent?.person_id||"";
+ const spouseIds=adminRelationships.filter(r=>r.relationship_type==="spouse"&&(r.person_id===id||r.related_person_id===id)).map(r=>r.person_id===id?r.related_person_id:r.person_id);
+ [...document.getElementById("personSpouses").options].forEach(o=>o.selected=spouseIds.includes(o.value));
+ document.getElementById("personForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 document.getElementById("personForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentAdmin)return;
@@ -1289,6 +1312,10 @@ document.getElementById("personForm").addEventListener("submit",async e=>{
  const del=await supabaseClient.from("relationships").delete().eq("related_person_id",pid).eq("relationship_type","parent");
  if(del.error){adminMessage("Kişi kaydedildi; mevcut baba bağı güncellenemedi: "+del.error.message,true);return;}
  if(father&&father!==pid){const rel=await supabaseClient.from("relationships").insert({person_id:father,related_person_id:pid,relationship_type:"parent"});if(rel.error){adminMessage("Kişi kaydedildi; baba bağı eklenemedi: "+rel.error.message,true);return;}}
+ const selectedSpouses=[...document.getElementById("personSpouses").selectedOptions].map(o=>o.value).filter(spouseId=>spouseId!==pid);
+ const oldSpouses=await supabaseClient.from("relationships").delete().eq("relationship_type","spouse").or("person_id.eq."+pid+",related_person_id.eq."+pid);
+ if(oldSpouses.error){adminMessage("Kişi kaydedildi; eski eş bağlantıları güncellenemedi: "+oldSpouses.error.message,true);return;}
+ if(selectedSpouses.length){const spouseRows=selectedSpouses.map(spouseId=>({person_id:pid,related_person_id:spouseId,relationship_type:"spouse"}));const spouseSave=await supabaseClient.from("relationships").insert(spouseRows);if(spouseSave.error){adminMessage("Kişi kaydedildi; eş bağlantıları eklenemedi: "+spouseSave.error.message,true);return;}}
  document.getElementById("personForm").reset();document.getElementById("personId").value="";
  await loadLiveFamilyData();await loadAdminData();adminMessage("Kişi Supabase'e kaydedildi.");
 });
@@ -1384,7 +1411,23 @@ function createCard(node,depth) {
     showDetails(node);
   });
 
-  li.append(card);
+  const unit = document.createElement("div");
+  unit.className = "person-unit";
+  unit.append(card);
+  const spouseItems = Array.isArray(node.spouses) ? node.spouses : (node.spouse ? String(node.spouse).split(",").map(name=>({name:name.trim()})).filter(item=>item.name) : []);
+  if(spouseItems.length){
+    const spouseStack=document.createElement("div");spouseStack.className="spouse-stack";
+    spouseItems.forEach(spouse=>{
+      const chip=document.createElement(spouse.id?"button":"span");
+      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();const spousePerson=familyData.flatMap(function walk(n){return n.flatMap(x=>[x,...(x.children?walk(x.children):[]]);}).find(item=>item.id==="person-"+spouse.id);if(spousePerson)showDetails(spousePerson);});}
+      chip.className="spouse-chip";chip.textContent=spouse.name;
+      const spouseDates=[spouse.birth,spouse.death].filter(Boolean).join(" – ");
+      if(spouseDates){const small=document.createElement("small");small.textContent=spouseDates;chip.append(small);}
+      spouseStack.append(chip);
+    });
+    unit.append(spouseStack);
+  }
+  li.append(unit);
 
   if (node.children && node.children.length) {
     const toggle = document.createElement("button");
@@ -1474,7 +1517,8 @@ function showDetails(node) {
   addDetail("Vefat tarihi",node.death);
   addDetail("Soy bağlantısı",node.father);
   addDetail("Anne",node.mother);
-  addDetail("Eşi",node.spouse);
+  const spouseDetail=(Array.isArray(node.spouses)&&node.spouses.length)?node.spouses.map(s=>s.name).join(", "):node.spouse;
+  addDetail("Eşi / Eşleri",spouseDetail);
   addDetail("Yerleşim",node.location);
 
   if (node.children && node.children.length) {
@@ -1527,7 +1571,8 @@ function applySearch() {
       node?.location,
       node?.father,
       node?.mother,
-      node?.spouse
+      node?.spouse,
+      ...(node?.spouses||[]).map(spouse=>spouse.name)
     ].join(" ").toLocaleLowerCase("tr");
 
     if (content.includes(query)) {
