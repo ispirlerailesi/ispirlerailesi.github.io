@@ -651,6 +651,21 @@ footer strong {
  .portal-nav a,.nav a{padding:8px 9px;font-size:10px;line-height:1.25}
 }
 
+
+/* ORTAK LOGO VE SITE BASLIGI BOYUTLARI */
+.header-inner{max-width:1400px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
+.brand-emblem{width:58px;height:58px;object-fit:contain;flex:0 0 58px}
+.brand{min-width:190px}
+.brand h1{margin:0;color:var(--gold-light);font:600 clamp(18px,2.3vw,27px) Cinzel,Georgia,serif;letter-spacing:1.2px}
+.brand p{margin:4px 0 0;color:#d8d0bd;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}
+@media(max-width:620px){
+ .header-inner{padding:10px 13px;gap:10px}
+ .brand-emblem{width:48px;height:48px;flex:0 0 48px}
+ .brand{min-width:0}
+ .brand h1{font-size:17px;letter-spacing:.6px}
+ .brand p{font-size:9px}
+}
+
 </style>
 </head>
 
