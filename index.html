@@ -255,7 +255,7 @@
       <img src="6B8E3917-F125-4487-B75E-91A7D7BF4166.png" alt="İspirler Ailesi logosu" onerror="this.style.display='none'" />
       <div>
         <h1>İspirler Ailesi</h1>
-        <div class="sub">Soy Ağacı Portalı · İspirler Altın Mührü</div>
+        <div class="sub">Soy Ağacı Portalı · Çukurova Kolu</div>
       </div>
     </div>
     <div class="toolbar">
@@ -297,10 +297,11 @@
   <script>
     const STORAGE_KEY = "ispirler_tree_v1";
     const SEED = [
-      { id: "K-GOK-001", parentId: null, name: "Kök Kayıt (GÖK)", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
-      { id: "K-KSP-001", parentId: "K-GOK-001", name: "Kök Dal 1", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
-      { id: "K-KSP-002", parentId: "K-GOK-001", name: "Kök Dal 2", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true },
-      { id: "K-KSP-003", parentId: "K-GOK-001", name: "Kök Dal 3", years: "Arşiv", note: "Dondurulmuş kök kayıt", frozen: true }
+      { id: "K-CUK-001", parentId: null, name: "Çukurova Kolu", years: "Arşiv", note: "Andırın, Kadirli ve Göksun hattı · Ana kol", frozen: true },
+      { id: "K-KSP-001", parentId: "K-CUK-001", name: "Kösepınarı Kolu", years: "Arşiv", note: "İlk ata: Yirik Ahmet Ağa (İspir) · Oğulları: Yirik Ali Kahya (İspir), Yirik İbrahim Ağa (Gürlek)", frozen: true },
+      { id: "K-AND-001", parentId: "K-CUK-001", name: "Andırın Kolu", years: "Arşiv", note: "Çukurova Kolu alt dalı · Dondurulmuş kök kayıt", frozen: true },
+      { id: "K-GOK-001", parentId: "K-CUK-001", name: "Göksun Kolu", years: "Arşiv", note: "İlk ata: Etbaş Mehmet İspir · Dondurulmuş kök kayıt", frozen: true },
+      { id: "K-KSK-001", parentId: "K-CUK-001", name: "Kesikkeli Kolu", years: "Arşiv", note: "Çukurova Kolu alt dalı · Dondurulmuş kök kayıt", frozen: true }
     ];
 
     let people = loadPeople();
