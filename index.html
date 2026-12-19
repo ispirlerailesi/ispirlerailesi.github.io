@@ -119,6 +119,24 @@ main {
   padding:25px 18px 55px;
 }
 
+.pending-legend {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:-8px 0 18px;
+  color:#746b58;
+  font-size:12px;
+}
+.pending-legend-swatch {
+  display:inline-block;
+  flex:0 0 24px;
+  height:16px;
+  border:1px dashed #9b895e;
+  border-radius:4px;
+  background:#eee9dc;
+  opacity:.62;
+}
+
 .intro {
   max-width:850px;
   margin:0 auto 24px;
@@ -624,6 +642,8 @@ footer strong {
   yayılan aile kollarımızı gelecek kuşaklara aktarmak için hazırlanan dijital aile arşivi.
   Bilgiler, doğrulanma durumlarına göre değerlendirilir.
 </p>
+
+<div class="pending-legend"><span class="pending-legend-swatch" aria-hidden="true"></span><span>Soluk görünen kartlar, aile yöneticilerinin onayını bekleyen önerilerdir; henüz doğrulanmış aile kaydı değildir.</span></div>
 
 <div class="toolbar">
   <div class="search-wrap">
