@@ -353,6 +353,25 @@ main {
 
 .person-card.sub-card {background:#f1eadb}
 
+.person-card.pending-card {
+  opacity:.52;
+  filter:grayscale(.35);
+  border:1px dashed #9b895e;
+  background:#eee9dc;
+  color:#5e594d;
+  box-shadow:none;
+}
+.person-card.pending-card:hover,
+.person-card.pending-card.selected {
+  opacity:.72;
+  border:1px dashed #8a7542;
+  background:#f1ecdf;
+  transform:translateY(-1px);
+  box-shadow:0 3px 9px #00000010;
+}
+.pending-card .person-code,
+.pending-card .person-type {color:#81734f;}
+
 .person-code {
   display:block;
   margin-bottom:6px;
@@ -949,7 +968,7 @@ function formatLiveDate(value) {
   return parts.length === 3 ? parts.reverse().join(".") : String(value);
 }
 
-function buildLiveFamilyTree(branches, persons, relationships) {
+function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestions = []) {
   const root = {
     id:"kok", code:"ISP-001", name:"İspirler Ailesi",
     type:"Aile arşivi",
@@ -1038,6 +1057,22 @@ function buildLiveFamilyTree(branches, persons, relationships) {
       .map(child => buildBranchNode(child, nextAncestors));
 
     const peopleInBranch = persons.filter(person => person.branch_id === branch.id);
+    const pendingInBranch = pendingSuggestions
+      .filter(item => (item.branch_id || personById.get(item.related_person_id)?.branch_id) === branch.id)
+      .map(item => ({
+        id:"pending-" + item.id,
+        code:"ÖNERİ · BEKLİYOR",
+        name:item.suggested_name,
+        type:"Doğrulanmayı bekliyor",
+        birth:formatLiveDate(item.birth_date),
+        death:formatLiveDate(item.death_date),
+        location:item.location_text || "",
+        father:item.father_name || "",
+        mother:item.mother_name || "",
+        spouse:item.spouse_name || "",
+        note:[item.explanation, "Bu kayıt bir aile önerisidir; yönetici onayına kadar doğrulanmış aile kaydı sayılmaz."].filter(Boolean).join(" "),
+        isPendingSuggestion:true
+      }));
     const personRoots = peopleInBranch.filter(person => {
       const parentIds = parentsByChild.get(person.id) || [];
       return !parentIds.some(parentId => {
@@ -1051,7 +1086,7 @@ function buildLiveFamilyTree(branches, persons, relationships) {
       name:branch.name,
       type:branch.parent_id ? "Alt kol" : "Ana aile kolu",
       note:branch.description || "",
-      children:[...childBranches, ...personRoots.map(person => buildPerson(person))]
+      children:[...childBranches, ...personRoots.map(person => buildPerson(person)), ...pendingInBranch]
     };
   }
 
@@ -1098,6 +1133,26 @@ function buildLiveFamilyTree(branches, persons, relationships) {
   const displayOrder = ["Çukurova Kolu","Harput Kolu","Kilis / Barak Kolu","Maraş Kolu"];
   root.children.sort((a,b) => displayOrder.indexOf(a.name) - displayOrder.indexOf(b.name));
 
+  const assignedSuggestionIds = new Set(pendingSuggestions
+    .filter(item => item.branch_id || personById.get(item.related_person_id)?.branch_id)
+    .map(item => item.id));
+  const unassignedSuggestions = pendingSuggestions.filter(item => !assignedSuggestionIds.has(item.id));
+  if (unassignedSuggestions.length) {
+    root.children.push({
+      id:"pending-suggestions-unassigned", code:"ÖNERİLER",
+      name:"Sınıflandırılmayı Bekleyen Öneriler",
+      type:"Onay bekleyen aile katkıları",
+      note:"Bu öneriler henüz bir aile koluyla ilişkilendirilmemiştir.",
+      children:unassignedSuggestions.map(item => ({
+        id:"pending-" + item.id, code:"ÖNERİ · BEKLİYOR", name:item.suggested_name,
+        type:"Doğrulanmayı bekliyor", birth:formatLiveDate(item.birth_date),
+        death:formatLiveDate(item.death_date), location:item.location_text || "",
+        father:item.father_name || "", mother:item.mother_name || "", spouse:item.spouse_name || "",
+        note:[item.explanation, "Bu kayıt bir aile önerisidir; yönetici onayına kadar doğrulanmış aile kaydı sayılmaz."].filter(Boolean).join(" "),
+        isPendingSuggestion:true
+      }))
+    });
+  }
   return [root];
 }
 
@@ -1124,7 +1179,13 @@ async function loadLiveFamilyData() {
     ]);
     if (!branches.length) throw new Error("Aile kolu kaydı bulunamadı.");
 
-    familyData = buildLiveFamilyTree(branches, persons, relationships);
+    let pendingSuggestions = [];
+    try {
+      pendingSuggestions = await request("public_pending_person_suggestions", "select=id,suggested_name,birth_date,death_date,location_text,branch_id,father_name,mother_name,spouse_name,related_person_id,relationship_degree,explanation,created_at&order=created_at.asc");
+    } catch (pendingError) {
+      console.warn("Bekleyen öneriler yüklenemedi:", pendingError);
+    }
+    familyData = buildLiveFamilyTree(branches, persons, relationships, pendingSuggestions);
     renderTree();
     if (dataStatus) {
       dataStatus.textContent = "Canlı aile verisi · Salt okunur";
@@ -1263,6 +1324,7 @@ function createCard(node,depth) {
 
   const card = document.createElement("div");
   card.className = "person-card";
+  if (node.isPendingSuggestion) card.classList.add("pending-card");
 
   if (depth === 0) card.classList.add("root-card");
   else if (depth === 1) card.classList.add("main-card");
@@ -1387,6 +1449,7 @@ function showDetails(node) {
   detailContent.append(emblem,heading,type,divider);
 
   addDetail("Kayıt kodu",node.code);
+  if (node.isPendingSuggestion) addDetail("Kayıt durumu","Yönetici onayı bekliyor");
   addDetail("Doğum tarihi",node.birth);
   addDetail("Vefat tarihi",node.death);
   addDetail("Soy bağlantısı",node.father);
