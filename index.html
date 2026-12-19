@@ -962,15 +962,15 @@ let familyData = [
     {
       id:"harput",
       code:"H-001",
-      name:"Harput Kolu",
+      name:"Elazığ Kolu",
       type:"Ana aile kolu",
       note:"Elazığ ve tarihî Harput çevresindeki aile kayıtları. Diğer kollarla bağlantılar belgeyle doğrulanmadan kurulmaz.",
       children:[
         {
           id:"elazig",
           code:"H-ELZ-001",
-          name:"Elazığ Kolu",
-          type:"Yerleşim kolu"
+          name:"Harput Kolu",
+          type:"Alt kol"
         }
       ]
     },
@@ -1249,7 +1249,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     root.children.push(node);
   });
 
-  const displayOrder = ["Çukurova-Maraş Kolu","Harput Kolu","Kilis / Barak Kolu"];
+  const displayOrder = ["Çukurova-Maraş Kolu","Elazığ Kolu","Kilis / Barak Kolu"];
   root.children.sort((a,b) => displayOrder.indexOf(a.name) - displayOrder.indexOf(b.name));
 
   const assignedSuggestionIds = new Set(pendingSuggestions
@@ -1562,7 +1562,9 @@ function createCard(node,depth) {
     const toggle = document.createElement("button");
     toggle.className = "tree-toggle";
     toggle.type = "button";
-    toggle.textContent = "−";
+    const initiallyCollapsed = depth > 0;
+    if (initiallyCollapsed) li.classList.add("collapsed");
+    toggle.textContent = initiallyCollapsed ? "+" : "−";
     toggle.setAttribute("aria-label","Alt dalları aç veya kapat");
 
     toggle.addEventListener("click",event => {
