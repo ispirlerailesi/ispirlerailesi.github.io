@@ -1031,6 +1031,21 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   const childrenByParent = new Map();
   const spousesByPerson = new Map();
   const spouseSecondaryIds = new Set();
+  const pendingByPerson = new Map(), pendingBySuggestion = new Map();
+  pendingSuggestions.forEach(item=>{
+    if(item.related_person_id){const list=pendingByPerson.get(item.related_person_id)||[];list.push(item);pendingByPerson.set(item.related_person_id,list);}
+    if(item.related_suggestion_id){const list=pendingBySuggestion.get(item.related_suggestion_id)||[];list.push(item);pendingBySuggestion.set(item.related_suggestion_id,list);}
+  });
+  function buildPendingNode(item,ancestors=new Set()){
+    if(ancestors.has(item.id))return{id:"pending-"+item.id,name:item.suggested_name,type:"Döngüsel öneri",isPendingSuggestion:true};
+    const next=new Set(ancestors);next.add(item.id);
+    const node={id:"pending-"+item.id,suggestionId:item.id,branchId:item.branch_id||personById.get(item.related_person_id)?.branch_id||"",code:"ÖNERİ · BEKLİYOR",name:item.suggested_name,type:"Doğrulanmayı bekliyor",relationshipType:item.relationship_type,isPendingSuggestion:true,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),location:item.location_text||"",father:item.father_name||"",mother:item.mother_name||"",spouse:item.spouse_name||"",note:[item.explanation,"Bu kayıt bir aile önerisidir; yönetici onayına kadar doğrulanmış aile kaydı sayılmaz."].filter(Boolean).join(" ")};
+    const children=(pendingBySuggestion.get(item.id)||[]).filter(x=>x.relationship_type==="child_of").map(x=>buildPendingNode(x,next));
+    if(children.length)node.children=children;
+    let result=node;
+    (pendingBySuggestion.get(item.id)||[]).filter(x=>x.relationship_type==="parent_of").forEach(parent=>{const wrapper=buildPendingNode(parent,next);wrapper.children=[result];result=wrapper;});
+    return result;
+  }
 
   relationships.forEach(relation => {
     if (relation.relationship_type === "parent") {
@@ -1081,20 +1096,20 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       father:parentNames.join(" ve "),
       parents:parentNames,
       spouse:spouseNames.join(", "),
-      spouses:spouseRecords.map(spouse => ({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),
+      spouses:[...spouseRecords.map(spouse=>({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),...(pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="spouse").map(item=>({suggestionId:item.id,name:item.suggested_name,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),isPendingSuggestion:true}))],
       note:notes.join(" ")
     };
 
     const childIds = new Set(childrenByParent.get(person.id) || []);
     spouseIds.forEach(spouseId => (childrenByParent.get(spouseId) || []).forEach(childId => childIds.add(childId)));
-    const sameBranchChildren = [...childIds]
-      .map(id => personById.get(id))
-      .filter(child => child && child.branch_id === person.branch_id);
-    if (sameBranchChildren.length) {
-      const coupleAncestors = new Set([...nextAncestors, ...spouseIds]);
-      node.children = sameBranchChildren.map(child => buildPerson(child, coupleAncestors));
-    }
-    return node;
+    const sameBranchChildren=[...childIds].map(id=>personById.get(id)).filter(child=>child&&child.branch_id===person.branch_id);
+    const coupleAncestors=new Set([...nextAncestors,...spouseIds]);
+    const visibleChildren=sameBranchChildren.map(child=>buildPerson(child,coupleAncestors));
+    (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="child_of").forEach(item=>visibleChildren.push(buildPendingNode(item)));
+    if(visibleChildren.length)node.children=visibleChildren;
+    let result=node;
+    (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="parent_of").forEach(item=>{const parent=buildPendingNode(item);parent.children=[result];result=parent;});
+    return result;
   }
 
   function buildBranchNode(branch, ancestors = new Set()) {
@@ -1325,7 +1340,7 @@ function adminMessage(t,bad=false){const e=document.getElementById("adminStatus"
 function escAdmin(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let loginMode="member";
 function openLogin(isAdmin=false){loginMode=isAdmin?"admin":"member";loginBackdrop.classList.add("open");loginStatus.style.display="none";document.getElementById("loginTitle").textContent=isAdmin?"Yönetici Girişi":"Üye Girişi";document.querySelector("#loginForm p").textContent=isAdmin?"Yalnızca yetkilendirilmiş aile yöneticileri yönetim paneline erişebilir.":"Aile ağacına katkı sunmak için giriş yapın veya yeni bir üye hesabı oluşturun.";document.getElementById("memberSignup").style.display=isAdmin?"none":"block";document.getElementById("loginPassword").focus();}
-document.getElementById("memberEntryBtn").onclick=()=>{if(currentMember){document.getElementById("memberEntryBtn").textContent="Üye: "+(currentMember.email||"Hesabım");}else openLogin(false);};
+document.getElementById("memberEntryBtn").onclick=()=>{if(currentMember){supabaseClient.auth.signOut();}else openLogin(false);};
 document.getElementById("loginCancel").onclick=()=>loginBackdrop.classList.remove("open");
 loginBackdrop.addEventListener("click",e=>{if(e.target===loginBackdrop)loginBackdrop.classList.remove("open");});
 adminEntryBtn.onclick=()=>{if(currentAdmin){adminPanel.classList.toggle("open");if(adminPanel.classList.contains("open"))adminPanel.scrollIntoView({behavior:"smooth"});}else openLogin(true);};
@@ -1422,9 +1437,11 @@ async function reviewSuggestion(id,status){
  const {data:s,error}=await supabaseClient.from("person_suggestions").select("*").eq("id",id).single();if(error){adminMessage(error.message,true);return;}
  let createdId=null;
  if(status==="approved"){
-  const created=await supabaseClient.from("persons").insert({full_name:s.suggested_name,birth_date:s.birth_date,death_date:s.death_date,birth_place:s.location_text,branch_id:s.branch_id,notes:s.explanation||null,created_by:currentAdmin.id}).select("id").single();
+  let relatedId=s.related_person_id||null;
+  if(s.related_suggestion_id){const target=await supabaseClient.from("person_suggestions").select("status,created_person_id").eq("id",s.related_suggestion_id).single();if(target.error||target.data.status!=="approved"||!target.data.created_person_id){adminMessage("Önce bu kartın bağlı olduğu bekleyen kişi önerisini onaylamalısınız.",true);return;}relatedId=target.data.created_person_id;}
+  const created=await supabaseClient.from("persons").insert({full_name:s.suggested_name,nickname:s.nickname||null,birth_date:s.birth_date,death_date:s.death_date,birth_place:s.location_text,branch_id:s.branch_id,notes:s.explanation||null,created_by:currentAdmin.id}).select("id").single();
   if(created.error){adminMessage("Kişi eklenemedi: "+created.error.message,true);return;}createdId=created.data.id;
-  if(s.related_person_id){const rel=await supabaseClient.from("relationships").insert({person_id:s.related_person_id,related_person_id:createdId,relationship_type:"parent"});if(rel.error){adminMessage("Kişi eklendi ancak soy bağı kurulamadı: "+rel.error.message,true);return;}}
+  if(relatedId){let row=s.relationship_type==="parent_of"?{person_id:createdId,related_person_id:relatedId,relationship_type:"parent"}:s.relationship_type==="spouse"?{person_id:relatedId,related_person_id:createdId,relationship_type:"spouse"}:{person_id:relatedId,related_person_id:createdId,relationship_type:"parent"};const rel=await supabaseClient.from("relationships").insert(row);if(rel.error){adminMessage("Kişi eklendi ancak soy bağı kurulamadı: "+rel.error.message,true);return;}}
  }
  const upd=await supabaseClient.from("person_suggestions").update({status,reviewed_by:currentAdmin.id,reviewed_at:new Date().toISOString(),created_person_id:createdId}).eq("id",id);
  if(upd.error){adminMessage("Katkı durumu güncellenemedi: "+upd.error.message,true);return;}
@@ -1432,6 +1449,37 @@ async function reviewSuggestion(id,status){
 }
 async function initializeAdmin(){const {data}=await supabaseClient.auth.getSession();if(data.session)await verifyAdmin(data.session);}
 initializeAdmin();
+
+const contributionBackdrop=document.getElementById("contributionBackdrop");
+document.getElementById("contributionCancel").onclick=()=>contributionBackdrop.classList.remove("open");
+contributionBackdrop.addEventListener("click",e=>{if(e.target===contributionBackdrop)contributionBackdrop.classList.remove("open");});
+function openContribution(node){
+ if(!currentMember){openLogin(false);return;}
+ const form=document.getElementById("contributionForm");form.reset();
+ document.getElementById("contributionRelatedPerson").value=node.personId||"";
+ document.getElementById("contributionRelatedSuggestion").value=node.suggestionId||"";
+ document.getElementById("contributionTarget").textContent="Bağ kurulacak kişi: "+node.name+(node.isPendingSuggestion?" (henüz yönetici onayında)":"");
+ document.getElementById("contributionBranch").innerHTML='<option value="">Kol seçin</option>'+liveBranches.map(b=>'<option value="'+b.id+'">'+escAdmin(b.name)+'</option>').join("");
+ document.getElementById("contributionBranch").value=node.branchId||"";
+ document.getElementById("contributionRelation").value="child_of";
+ document.getElementById("contributionStatus").style.display="none";
+ contributionBackdrop.classList.add("open");document.getElementById("contributionName").focus();
+}
+document.getElementById("contributionForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentMember){document.getElementById("contributionStatus").textContent="Katkı göndermek için üye girişi yapmalısınız.";return;}
+ const relatedPerson=document.getElementById("contributionRelatedPerson").value||null;
+ const relatedSuggestion=document.getElementById("contributionRelatedSuggestion").value||null;
+ if(!relatedPerson&&!relatedSuggestion){document.getElementById("contributionStatus").textContent="Bağ kurulacak kişi bulunamadı.";return;}
+ const payload={contributor_id:currentMember.id,contributor_name:currentMember.user_metadata?.display_name||currentMember.email||"Aile üyesi",suggested_name:document.getElementById("contributionName").value.trim(),nickname:document.getElementById("contributionNickname").value.trim()||null,birth_date:document.getElementById("contributionBirth").value||null,death_date:document.getElementById("contributionDeath").value||null,location_text:document.getElementById("contributionPlace").value.trim()||null,branch_id:document.getElementById("contributionBranch").value||null,related_person_id:relatedPerson,related_suggestion_id:relatedSuggestion,relationship_type:document.getElementById("contributionRelation").value,relationship_degree:document.getElementById("contributionRelation").value,explanation:document.getElementById("contributionExplanation").value.trim()||null,status:"pending"};
+ if(!payload.suggested_name){document.getElementById("contributionStatus").textContent="Adı soyadı zorunludur.";return;}
+ const button=document.getElementById("contributionSubmit");button.disabled=true;
+ const {error}=await supabaseClient.from("person_suggestions").insert(payload);button.disabled=false;
+ const status=document.getElementById("contributionStatus");status.style.display="block";
+ if(error){status.textContent="Öneri gönderilemedi: "+error.message;return;}
+ status.textContent="Katkınız alındı. Yeni kart, yönetici onayına kadar saydam olarak ağaçta görünecek.";
+ await loadLiveFamilyData();setTimeout(()=>contributionBackdrop.classList.remove("open"),1100);
+});
 
 /* AĞACI OLUŞTURMA */
 
@@ -1511,7 +1559,7 @@ function createCard(node,depth) {
     const spouseStack=document.createElement("div");spouseStack.className="spouse-stack";
     spouseItems.forEach(spouse=>{
       const chip=document.createElement(spouse.id?"button":"span");
-      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();showDetails({id:spouse.id?"person-"+spouse.id:"pending-"+spouse.suggestionId,personId:spouse.id||null,suggestionId:spouse.suggestionId||null,isPendingSuggestion:!!spouse.isPendingSuggestion,branchId:node.branchId,name:spouse.name,type:spouse.isPendingSuggestion?"Eş önerisi · Onay bekliyor":"Eş / aile kaydı",birth:spouse.birth,death:spouse.death});});}
+      if(spouse.id||spouse.suggestionId){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();showDetails({id:spouse.id?"person-"+spouse.id:"pending-"+spouse.suggestionId,personId:spouse.id||null,suggestionId:spouse.suggestionId||null,isPendingSuggestion:!!spouse.isPendingSuggestion,branchId:node.branchId,name:spouse.name,type:spouse.isPendingSuggestion?"Eş önerisi · Onay bekliyor":"Eş / aile kaydı",birth:spouse.birth,death:spouse.death});});}
       chip.className="spouse-chip"+(spouse.isPendingSuggestion?" pending-spouse":"");chip.textContent=spouse.name;
       const spouseDates=[spouse.birth,spouse.death].filter(Boolean).join(" – ");
       if(spouseDates){const small=document.createElement("small");small.textContent=spouseDates;chip.append(small);}
