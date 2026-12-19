@@ -1611,16 +1611,19 @@ function createCard(node,depth) {
 
 function filterPublicTreeNode(node){
   if(node.isPendingSuggestion)return null;
-  if(node.personId && node.type!=="Aile büyüğü")return null;
-  if(node.children)node.children=node.children.map(filterPublicTreeNode).filter(Boolean);
-  return node;
+  const isPerson=!!node.personId || ["Aile büyüğü","Aile ferdi"].includes(node.type);
+  if(isPerson && node.type!=="Aile büyüğü")return null;
+  const copy={...node};
+  if(Array.isArray(node.children))copy.children=node.children.map(filterPublicTreeNode).filter(Boolean);
+  return copy;
 }
+function getVisibleTreeData(){return !currentMember?familyData.map(filterPublicTreeNode).filter(Boolean):familyData;}
 function renderTree() {
   treeRoot.innerHTML = "";
 
   const ul = document.createElement("ul");
 
-  const visibleData=!currentMember?familyData.map(filterPublicTreeNode).filter(Boolean):familyData;
+  const visibleData=getVisibleTreeData();
   visibleData.forEach(node => { ul.append(createCard(node,0)); });
 
   treeRoot.append(ul);
@@ -1827,7 +1830,7 @@ document.getElementById("collapseAll").addEventListener("click",() => {
 /* JSON YEDEKLEME */
 
 document.getElementById("jsonDownload").addEventListener("click",() => {
-  const json = JSON.stringify(familyData,null,2);
+  const json = JSON.stringify(getVisibleTreeData(),null,2);
 
   const blob = new Blob(
     [json],
@@ -1891,7 +1894,7 @@ treeViewport.addEventListener("mousemove",event => {
 
 /* İLK YÜKLEME */
 
-renderTree();
+// Canlı erişim kuralları doğrulanmadan statik yedek ağacı ekrana veya JSON dışa aktarıma verme.
 loadLiveFamilyData();
 
 </script>
