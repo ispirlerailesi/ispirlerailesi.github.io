@@ -617,6 +617,9 @@ footer strong {
 .login-backdrop{display:none;position:fixed;inset:0;z-index:1000;background:#081b14c9;align-items:center;justify-content:center;padding:16px}
 .login-backdrop.open{display:flex}.login-card{width:min(420px,100%);padding:24px;border:1px solid var(--gold);border-radius:13px;background:#fffdf8;box-shadow:0 20px 70px #0005}
 .login-card h2{margin-top:0;color:var(--green);font-family:Cinzel,Georgia,serif}.login-card p{color:#747667;font-size:12px;line-height:1.6}
+.pending-card .person-name::after{content:" · ONAY BEKLİYOR";display:block;margin-top:4px;font-size:8px;letter-spacing:.5px;color:#8a7542}
+.spouse-chip.pending-spouse{opacity:.55;border-style:dashed}
+.member-action{display:block;width:100%;margin:14px 0 0;padding:11px;border:1px solid var(--gold);border-radius:8px;background:var(--green);color:var(--gold-light);font-size:11px;font-weight:700}
 @media(max-width:600px){.admin-panel{padding:13px}.admin-item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
@@ -667,6 +670,7 @@ footer strong {
   <button class="tool-btn light" id="expandAll">Tümünü aç</button>
   <button class="tool-btn light" id="collapseAll">Tümünü kapat</button>
   <button class="tool-btn light" id="jsonDownload">JSON indir</button>
+  <button class="tool-btn" id="memberEntryBtn">Üye Girişi / Katkı</button>
   <button class="tool-btn" id="adminEntryBtn">Yönetici Girişi</button>
 </div>
 
@@ -691,7 +695,23 @@ footer strong {
 <h2 id="loginTitle">Yönetici Girişi</h2><p>Yalnızca yetkilendirilmiş İspirler Ailesi yöneticileri giriş yapabilir.</p>
 <div class="admin-field"><label for="loginEmail">E-posta</label><input id="loginEmail" type="email" value="ispirlerailesi@gmail.com" autocomplete="username" required></div>
 <div class="admin-field"><label for="loginPassword">Şifre</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
-<div class="admin-actions"><button class="tool-btn" id="loginSubmit" type="submit">Giriş yap</button><button class="tool-btn light" id="loginCancel" type="button">Vazgeç</button></div><div class="admin-status" id="loginStatus" style="display:none"></div>
+<div class="admin-actions"><button class="tool-btn" id="loginSubmit" type="submit">Giriş yap</button><button class="tool-btn light" id="loginCancel" type="button">Vazgeç</button></div><div class="admin-actions"><button class="tool-btn light" id="memberSignup" type="button">Yeni üye hesabı oluştur</button></div><div class="admin-status" id="loginStatus" style="display:none"></div>
+</form></div>
+<div class="login-backdrop" id="contributionBackdrop" role="dialog" aria-modal="true" aria-labelledby="contributionTitle">
+<form class="login-card" id="contributionForm">
+<h2 id="contributionTitle">Aileye Kişi Ekle</h2><p id="contributionTarget"></p>
+<input type="hidden" id="contributionRelatedPerson"><input type="hidden" id="contributionRelatedSuggestion">
+<div class="admin-field"><label for="contributionRelation">Seçtiğiniz kişiyle bağı</label><select id="contributionRelation"><option value="child_of">Bu kişinin altsoyu (çocuğu)</option><option value="parent_of">Bu kişinin üstsoyu (anne / baba)</option><option value="spouse">Eşi</option></select></div>
+<div class="admin-field"><label for="contributionName">Adı soyadı *</label><input id="contributionName" required maxlength="160"></div>
+<div class="admin-field"><label for="contributionNickname">Lakabı</label><input id="contributionNickname" maxlength="120"></div>
+<div class="admin-grid">
+<div class="admin-field"><label for="contributionBirth">Doğum tarihi</label><input id="contributionBirth" type="date"></div>
+<div class="admin-field"><label for="contributionDeath">Vefat tarihi</label><input id="contributionDeath" type="date"></div>
+<div class="admin-field"><label for="contributionPlace">Doğum / yerleşim yeri</label><input id="contributionPlace" maxlength="180"></div>
+<div class="admin-field"><label for="contributionBranch">Aile kolu</label><select id="contributionBranch"></select></div></div>
+<div class="admin-field"><label for="contributionExplanation">Açıklama / kaynak bilgisi</label><textarea id="contributionExplanation" maxlength="2000"></textarea></div>
+<div class="admin-actions"><button class="tool-btn" id="contributionSubmit" type="submit">Onaya gönder</button><button class="tool-btn light" id="contributionCancel" type="button">Vazgeç</button></div>
+<div class="admin-status" id="contributionStatus" style="display:none"></div>
 </form></div>
 <div class="workspace">
 
@@ -1034,7 +1054,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   function buildPerson(person, ancestors = new Set()) {
     if (ancestors.has(person.id)) {
       return {
-        id:"person-" + person.id, code:"KİŞİ-" + person.id.slice(-6),
+        id:"person-" + person.id, personId:person.id, branchId:person.branch_id, code:"KİŞİ-" + person.id.slice(-6),
         name:person.full_name, type:"Aile kaydı",
         note:"Soy bağı döngüsü algılandığı için alt bağlantı gösterilmedi."
       };
@@ -1105,9 +1125,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       matchingBranchPerson?.notes || ""
     ].filter(Boolean).join(" ");
     const pendingInBranch = pendingSuggestions
-      .filter(item => (item.branch_id || personById.get(item.related_person_id)?.branch_id) === branch.id)
+      .filter(item => !item.related_person_id && !item.related_suggestion_id && item.branch_id === branch.id)
       .map(item => ({
-        id:"pending-" + item.id,
+        id:"pending-" + item.id, suggestionId:item.id, branchId:item.branch_id, isPendingSuggestion:true, relationshipType:item.relationship_type,
         code:"ÖNERİ · BEKLİYOR",
         name:item.suggested_name,
         type:"Doğrulanmayı bekliyor",
@@ -1231,7 +1251,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   const assignedSuggestionIds = new Set(pendingSuggestions
     .filter(item => item.branch_id || personById.get(item.related_person_id)?.branch_id)
     .map(item => item.id));
-  const unassignedSuggestions = pendingSuggestions.filter(item => !assignedSuggestionIds.has(item.id));
+  const unassignedSuggestions = pendingSuggestions.filter(item => !item.related_person_id && !item.related_suggestion_id && !assignedSuggestionIds.has(item.id));
   if (unassignedSuggestions.length) {
     root.children.push({
       id:"pending-suggestions-unassigned", code:"ÖNERİLER",
@@ -1239,7 +1259,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       type:"Onay bekleyen aile katkıları",
       note:"Bu öneriler henüz bir aile koluyla ilişkilendirilmemiştir.",
       children:unassignedSuggestions.map(item => ({
-        id:"pending-" + item.id, code:"ÖNERİ · BEKLİYOR", name:item.suggested_name,
+        id:"pending-" + item.id, suggestionId:item.id, branchId:item.branch_id, isPendingSuggestion:true, relationshipType:item.relationship_type, code:"ÖNERİ · BEKLİYOR", name:item.suggested_name,
         type:"Doğrulanmayı bekliyor", birth:formatLiveDate(item.birth_date),
         death:formatLiveDate(item.death_date), location:item.location_text || "",
         father:item.father_name || "", mother:item.mother_name || "", spouse:item.spouse_name || "",
@@ -1273,10 +1293,11 @@ async function loadLiveFamilyData() {
       request("relationships","select=person_id,related_person_id,relationship_type")
     ]);
     if (!branches.length) throw new Error("Aile kolu kaydı bulunamadı.");
+    liveBranches=branches;
 
     let pendingSuggestions = [];
     try {
-      pendingSuggestions = await request("public_pending_person_suggestions", "select=id,suggested_name,birth_date,death_date,location_text,branch_id,father_name,mother_name,spouse_name,related_person_id,relationship_degree,explanation,created_at&order=created_at.asc");
+      pendingSuggestions = await request("public_pending_person_suggestions", "select=id,suggested_name,nickname,birth_date,death_date,location_text,branch_id,father_name,mother_name,spouse_name,related_person_id,related_suggestion_id,relationship_type,relationship_degree,explanation,created_at&order=created_at.asc");
     } catch (pendingError) {
       console.warn("Bekleyen öneriler yüklenemedi:", pendingError);
     }
@@ -1299,17 +1320,20 @@ async function loadLiveFamilyData() {
 /* SUPABASE AUTH + YÖNETİM */
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const adminPanel=document.getElementById("adminPanel"),adminEntryBtn=document.getElementById("adminEntryBtn"),loginBackdrop=document.getElementById("loginBackdrop"),loginStatus=document.getElementById("loginStatus");
-let currentAdmin=null,currentAdminRole=null,adminBranches=[],adminPeople=[],adminRelationships=[];
+let currentAdmin=null,currentAdminRole=null,currentMember=null,adminBranches=[],adminPeople=[],adminRelationships=[],liveBranches=[];
 function adminMessage(t,bad=false){const e=document.getElementById("adminStatus");if(e){e.textContent=t;e.style.background=bad?"#f8e8e5":"#f2ecdf";e.style.color=bad?"#8b3025":"#5d563f";}}
 function escAdmin(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function openLogin(){loginBackdrop.classList.add("open");loginStatus.style.display="none";document.getElementById("loginPassword").focus();}
+let loginMode="member";
+function openLogin(isAdmin=false){loginMode=isAdmin?"admin":"member";loginBackdrop.classList.add("open");loginStatus.style.display="none";document.getElementById("loginTitle").textContent=isAdmin?"Yönetici Girişi":"Üye Girişi";document.querySelector("#loginForm p").textContent=isAdmin?"Yalnızca yetkilendirilmiş aile yöneticileri yönetim paneline erişebilir.":"Aile ağacına katkı sunmak için giriş yapın veya yeni bir üye hesabı oluşturun.";document.getElementById("memberSignup").style.display=isAdmin?"none":"block";document.getElementById("loginPassword").focus();}
+document.getElementById("memberEntryBtn").onclick=()=>{if(currentMember){document.getElementById("memberEntryBtn").textContent="Üye: "+(currentMember.email||"Hesabım");}else openLogin(false);};
 document.getElementById("loginCancel").onclick=()=>loginBackdrop.classList.remove("open");
 loginBackdrop.addEventListener("click",e=>{if(e.target===loginBackdrop)loginBackdrop.classList.remove("open");});
-adminEntryBtn.onclick=()=>{if(currentAdmin){adminPanel.classList.toggle("open");if(adminPanel.classList.contains("open"))adminPanel.scrollIntoView({behavior:"smooth"});}else openLogin();};
+adminEntryBtn.onclick=()=>{if(currentAdmin){adminPanel.classList.toggle("open");if(adminPanel.classList.contains("open"))adminPanel.scrollIntoView({behavior:"smooth"});}else openLogin(true);};
 async function verifyAdmin(session){
- if(!session?.user){currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";return false;}
+ if(!session?.user){currentMember=null;currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";memberEntryBtn.textContent="Üye Girişi / Katkı";return false;}
+ currentMember=session.user;memberEntryBtn.textContent="Üye: "+(session.user.email||"Hesabım");
  const {data,error}=await supabaseClient.from("admin_roles").select("role").eq("user_id",session.user.id).maybeSingle();
- if(error||!data||!["owner","admin"].includes(data.role)){currentAdmin=null;await supabaseClient.auth.signOut();loginStatus.textContent="Bu hesap yönetici olarak yetkilendirilmemiş.";loginStatus.style.display="block";return false;}
+ if(error||!data||!["owner","admin"].includes(data.role)){currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";return false;}
  currentAdmin=session.user;currentAdminRole=data.role;adminEntryBtn.textContent="Yönetim Paneli";
  document.getElementById("adminIdentity").textContent=(session.user.email||"")+(data.role==="owner"?" · Ana yönetici":" · Yönetici");
  await loadAdminData();return true;
@@ -1318,9 +1342,21 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();const b=document.getElementById("loginSubmit");b.disabled=true;loginStatus.style.display="block";loginStatus.textContent="Giriş doğrulanıyor…";
  const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});
  b.disabled=false;if(error){loginStatus.textContent="Giriş başarısız: "+error.message;return;}
- if(await verifyAdmin(data.session)){loginBackdrop.classList.remove("open");document.getElementById("loginPassword").value="";adminPanel.classList.add("open");adminPanel.scrollIntoView({behavior:"smooth"});}
+ await verifyAdmin(data.session);
+ if(loginMode==="admin"&&!currentAdmin){loginStatus.textContent="Bu hesap yönetici yetkisine sahip değil. Üye olarak giriş yaptınız.";return;}
+ loginBackdrop.classList.remove("open");document.getElementById("loginPassword").value="";
+ if(currentAdmin){adminPanel.classList.add("open");adminPanel.scrollIntoView({behavior:"smooth"});}
 });
-document.getElementById("adminLogout").onclick=async()=>{await supabaseClient.auth.signOut();currentAdmin=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";};
+document.getElementById("memberSignup").onclick=async()=>{
+ const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+ if(!email||password.length<8){loginStatus.style.display="block";loginStatus.textContent="E-posta girin; şifre en az 8 karakter olmalı.";return;}
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ loginStatus.style.display="block";
+ if(error){loginStatus.textContent="Üyelik oluşturulamadı: "+error.message;return;}
+ if(data.session){await verifyAdmin(data.session);loginBackdrop.classList.remove("open");}
+ else loginStatus.textContent="Üyelik isteği alındı. E-posta adresinize gelen doğrulama bağlantısını açın; ardından giriş yapabilirsiniz.";
+};
+document.getElementById("adminLogout").onclick=async()=>{await supabaseClient.auth.signOut();currentAdmin=null;currentMember=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";memberEntryBtn.textContent="Üye Girişi / Katkı";};
 supabaseClient.auth.onAuthStateChange((_event,session)=>setTimeout(()=>verifyAdmin(session),0));
 async function loadAdminData(){
  if(!currentAdmin)return;adminMessage("Supabase yönetici verileri yükleniyor…");
@@ -1331,7 +1367,7 @@ async function loadAdminData(){
   supabaseClient.from("person_suggestions").select("*").eq("status","pending").order("created_at")
  ]);
  if(br.error||pe.error||re.error){adminMessage("Veri yükleme hatası: "+(br.error||pe.error||re.error).message,true);return;}
- adminBranches=br.data||[];adminPeople=pe.data||[];adminRelationships=re.data||[];
+ adminBranches=br.data||[];adminPeople=pe.data||[];adminRelationships=re.data||[];liveBranches=adminBranches;
  document.getElementById("personBranch").innerHTML='<option value="">Kol seçin</option>'+adminBranches.map(x=>'<option value="'+x.id+'">'+escAdmin(x.name)+'</option>').join("");
  document.getElementById("personFather").innerHTML='<option value="">Belirtilmedi</option>'+adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
  document.getElementById("personSpouses").innerHTML=adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
@@ -1475,8 +1511,8 @@ function createCard(node,depth) {
     const spouseStack=document.createElement("div");spouseStack.className="spouse-stack";
     spouseItems.forEach(spouse=>{
       const chip=document.createElement(spouse.id?"button":"span");
-      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();showDetails({id:"person-"+spouse.id,name:spouse.name,type:"Eş / aile kaydı",birth:spouse.birth,death:spouse.death});});}
-      chip.className="spouse-chip";chip.textContent=spouse.name;
+      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();showDetails({id:spouse.id?"person-"+spouse.id:"pending-"+spouse.suggestionId,personId:spouse.id||null,suggestionId:spouse.suggestionId||null,isPendingSuggestion:!!spouse.isPendingSuggestion,branchId:node.branchId,name:spouse.name,type:spouse.isPendingSuggestion?"Eş önerisi · Onay bekliyor":"Eş / aile kaydı",birth:spouse.birth,death:spouse.death});});}
+      chip.className="spouse-chip"+(spouse.isPendingSuggestion?" pending-spouse":"");chip.textContent=spouse.name;
       const spouseDates=[spouse.birth,spouse.death].filter(Boolean).join(" – ");
       if(spouseDates){const small=document.createElement("small");small.textContent=spouseDates;chip.append(small);}
       spouseStack.append(chip);
@@ -1568,7 +1604,8 @@ function showDetails(node) {
   detailContent.append(emblem,heading,type,divider);
 
   addDetail("Kayıt kodu",node.code);
-  if (node.isPendingSuggestion) addDetail("Kayıt durumu","Yönetici onayı bekliyor");
+  if (node.isPendingSuggestion) addDetail("Kayıt durumu","Yönetici onayı bekliyor · Saydam kart");
+  if (node.relationshipType) addDetail("Önerilen bağ",node.relationshipType==="parent_of"?"Bu kişi üst soy olarak önerildi":node.relationshipType==="child_of"?"Bu kişi alt soy olarak önerildi":"Eş olarak önerildi");
   addDetail("Doğum tarihi",node.birth);
   addDetail("Vefat tarihi",node.death);
   addDetail("Ebeveynleri",node.parents?.join(" ve ") || node.father);
@@ -1586,6 +1623,13 @@ function showDetails(node) {
     note.className = "detail-note";
     note.textContent = node.note;
     detailContent.append(note);
+  }
+
+  if (node.personId || node.suggestionId) {
+    const action=document.createElement("button");action.type="button";action.className="member-action";
+    action.textContent=currentMember?"＋ Bu kişiye bağlı kişi ekle":"Üye girişi yaparak bu kişiye bağlı kişi ekleyin";
+    action.onclick=()=>{if(!currentMember){openLogin(false);return;}openContribution(node);};
+    detailContent.append(action);
   }
 
   if (
