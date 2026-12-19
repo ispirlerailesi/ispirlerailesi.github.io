@@ -1059,6 +1059,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       death:formatLiveDate(person.death_date),
       location:person.birth_place || "",
       father:parentNames.join(" ve "),
+      parents:parentNames,
       spouse:spouseNames.join(", "),
       spouses:spouseRecords.map(spouse => ({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),
       note:notes.join(" ")
@@ -1116,7 +1117,17 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
         return parent && parent.branch_id === branch.id;
       });
       const isDisplayedBesideSpouse = spouseSecondaryIds.has(person.id);
-      return !hasParentInBranch && !isDisplayedBesideSpouse;
+      // Bir çocuğun iki ebeveyni de aynı kolda kayıtlıysa, tek çocuğa ait
+      // ikinci ebeveyni bağımsız bir aile kökü gibi göstermeyiz.
+      // Böylece Ayşe kaydı İspir Ağa'nın altında ayrı bir başlık olmaz;
+      // ebeveyn bilgisi İspir Ağa'nın ayrıntılarında korunur.
+      const childIds = childrenByParent.get(person.id) || [];
+      const isSecondaryParentOnly = childIds.length > 0 && childIds.every(childId =>
+        (parentsByChild.get(childId) || []).some(otherId =>
+          otherId !== person.id && personById.get(otherId)?.branch_id === branch.id
+        )
+      );
+      return !hasParentInBranch && !isDisplayedBesideSpouse && !isSecondaryParentOnly;
     });
 
     return {
@@ -1514,7 +1525,7 @@ function showDetails(node) {
   if (node.isPendingSuggestion) addDetail("Kayıt durumu","Yönetici onayı bekliyor");
   addDetail("Doğum tarihi",node.birth);
   addDetail("Vefat tarihi",node.death);
-  addDetail("Soy bağlantısı",node.father);
+  addDetail("Ebeveynleri",node.parents?.join(" ve ") || node.father);
   addDetail("Anne",node.mother);
   const spouseDetail=(Array.isArray(node.spouses)&&node.spouses.length)?node.spouses.map(s=>s.name).join(", "):node.spouse;
   addDetail("Eşi / Eşleri",spouseDetail);
