@@ -1115,8 +1115,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
         const parent = personById.get(parentId);
         return parent && parent.branch_id === branch.id;
       });
-      const isDisplayedBesideSpouse = spouseSecondaryIds.has(person.id) &&
-        (spousesByPerson.get(person.id) || []).some(spouseId => personById.get(spouseId)?.branch_id === branch.id);
+      const isDisplayedBesideSpouse = spouseSecondaryIds.has(person.id);
       return !hasParentInBranch && !isDisplayedBesideSpouse;
     });
 
