@@ -1058,6 +1058,9 @@ function buildLiveFamilyTree(branches, persons, relationships) {
     root.children.push(node);
   });
 
+  const displayOrder = ["Çukurova Kolu","Harput Kolu","Kilis / Barak Kolu","Maraş Kolu"];
+  root.children.sort((a,b) => displayOrder.indexOf(a.name) - displayOrder.indexOf(b.name));
+
   return [root];
 }
 
