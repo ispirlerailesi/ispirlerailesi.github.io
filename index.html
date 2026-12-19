@@ -1096,7 +1096,15 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       father:parentNames.join(" ve "),
       parents:parentNames,
       spouse:spouseNames.join(", "),
-      spouses:[...spouseRecords.map(spouse=>({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),...(pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="spouse").map(item=>({suggestionId:item.id,name:item.suggested_name,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),isPendingSuggestion:true}))],
+      spouses:[
+        ...spouseRecords.map(spouse=>({id:spouse.id,name:spouse.full_name,birth:formatLiveDate(spouse.birth_date),death:formatLiveDate(spouse.death_date)})),
+        ...(pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="spouse").map(item=>({suggestionId:item.id,name:item.suggested_name,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),isPendingSuggestion:true})),
+        ...(childrenByParent.get(person.id)||[]).flatMap(childId=>{
+          const parentIds=parentsByChild.get(childId)||[];
+          const primaryParent=parentIds.find(id=>personById.get(id)?.branch_id===person.branch_id)||parentIds[0];
+          return primaryParent===person.id?(pendingByPerson.get(childId)||[]).filter(item=>item.relationship_type==="parent_of").map(item=>({suggestionId:item.id,name:item.suggested_name,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),isPendingSuggestion:true})): [];
+        })
+      ],
       note:notes.join(" ")
     };
 
@@ -1108,7 +1116,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="child_of").forEach(item=>visibleChildren.push(buildPendingNode(item)));
     if(visibleChildren.length)node.children=visibleChildren;
     let result=node;
-    (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="parent_of").forEach(item=>{const parent=buildPendingNode(item);parent.children=[result];result=parent;});
+    if(!(parentsByChild.get(person.id)||[]).length){
+      (pendingByPerson.get(person.id)||[]).filter(item=>item.relationship_type==="parent_of").forEach(item=>{const parent=buildPendingNode(item);parent.children=[result];result=parent;});
+    }
     return result;
   }
 
