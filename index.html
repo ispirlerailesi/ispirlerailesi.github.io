@@ -782,7 +782,7 @@ let familyData = [
     {
       id:"cukurova",
       code:"C-001",
-      name:"Çukurova–Maraş Kolu",
+      name:"Çukurova-Maraş Kolu",
       type:"Ana aile kolu",
       note:"Kadirli, Andırın, Göksun ve Elbistan çevresindeki aile kollarını kapsar.",
       children:[
@@ -1238,30 +1238,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   );
 
   if (combined) {
-    const children = branches.filter(branch => branch.parent_id === combined.id);
-    const cukurovaNames = ["Kadirli Kolu","Andırın Kolu"];
-    const marasNames = ["Göksun Kolu","Elbistan Kolu"];
-    const cukurovaBranches = children.filter(branch => cukurovaNames.includes(branch.name));
-    const marasBranches = children.filter(branch => marasNames.includes(branch.name));
-    const otherBranches = children.filter(branch =>
-      !cukurovaNames.includes(branch.name) && !marasNames.includes(branch.name)
-    );
-
-    root.children.push({
-      id:"virtual-cukurova", code:"ANA-CUKUROVA",
-      name:"Çukurova Kolu", type:"Ana aile kolu",
-      note:"Kadirli ve Andırın çevresindeki aile kolları.",
-      children:[
-        ...cukurovaBranches.map(branch => buildBranchNode(branch)),
-        ...otherBranches.map(branch => buildBranchNode(branch))
-      ]
-    });
-    root.children.push({
-      id:"virtual-maras", code:"ANA-MARAS",
-      name:"Maraş Kolu", type:"Ana aile kolu",
-      note:"Göksun ve Elbistan çevresindeki aile kolları.",
-      children:marasBranches.map(branch => buildBranchNode(branch))
-    });
+    // Çukurova ve Maraş tek ana kol altında gösterilir.
+    // Dört alt kolun kendi kayıtları ve alt dalları buildBranchNode ile aynen korunur.
+    root.children.push(buildBranchNode(combined));
   }
 
   rootBranches.filter(branch => branch.id !== combined?.id).forEach(branch => {
@@ -1270,7 +1249,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     root.children.push(node);
   });
 
-  const displayOrder = ["Çukurova Kolu","Harput Kolu","Kilis / Barak Kolu","Maraş Kolu"];
+  const displayOrder = ["Çukurova-Maraş Kolu","Harput Kolu","Kilis / Barak Kolu"];
   root.children.sort((a,b) => displayOrder.indexOf(a.name) - displayOrder.indexOf(b.name));
 
   const assignedSuggestionIds = new Set(pendingSuggestions
