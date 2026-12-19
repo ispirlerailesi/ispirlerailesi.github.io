@@ -1087,7 +1087,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     if (person.notes) notes.push(person.notes);
 
     const node = {
-      id:"person-" + person.id, code:"KİŞİ-" + person.id.slice(-6),
+      id:"person-" + person.id, personId:person.id, branchId:person.branch_id, code:"KİŞİ-" + person.id.slice(-6),
       name:person.full_name,
       type:["Ali Kahya","Yirik İbrahim Ağa","Etbaş Mehmet İspir"].includes(person.full_name) ? "Aile büyüğü" : "Aile ferdi",
       birth:formatLiveDate(person.birth_date),
