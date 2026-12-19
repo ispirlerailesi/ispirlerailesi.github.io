@@ -1419,7 +1419,7 @@ function createCard(node,depth) {
     const spouseStack=document.createElement("div");spouseStack.className="spouse-stack";
     spouseItems.forEach(spouse=>{
       const chip=document.createElement(spouse.id?"button":"span");
-      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();const spousePerson=familyData.flatMap(function walk(n){return n.flatMap(x=>[x,...(x.children?walk(x.children):[]]);}).find(item=>item.id==="person-"+spouse.id);if(spousePerson)showDetails(spousePerson);});}
+      if(spouse.id){chip.type="button";chip.setAttribute("role","button");chip.addEventListener("click",event=>{event.stopPropagation();showDetails({id:"person-"+spouse.id,name:spouse.name,type:"Eş / aile kaydı",birth:spouse.birth,death:spouse.death});});}
       chip.className="spouse-chip";chip.textContent=spouse.name;
       const spouseDates=[spouse.birth,spouse.death].filter(Boolean).join(" – ");
       if(spouseDates){const small=document.createElement("small");small.textContent=spouseDates;chip.append(small);}
