@@ -670,6 +670,27 @@ footer strong {
 /* ANA SLOGAN */
 .brand p{margin:4px 0 0;color:#e5cb8e;font-size:9px;line-height:1.5;letter-spacing:.45px;text-transform:none;white-space:normal}
 @media(max-width:620px){.brand p{font-size:8px;letter-spacing:.25px;line-height:1.4}}
+
+
+/* SOY AĞACI PORTALI KARŞILAMA EKRANI */
+.tree-content-hidden{display:none!important}
+.portal-welcome{position:relative;isolation:isolate;width:100%;min-height:min(780px,calc(100svh - 96px));display:flex;align-items:stretch;justify-content:center;overflow:hidden;background:var(--green);border-bottom:3px solid var(--gold)}
+.portal-welcome-picture{display:block;width:100%;height:100%;min-height:inherit}
+.portal-welcome-picture img{display:block;width:100%;height:100%;min-height:inherit;max-height:780px;object-fit:cover;object-position:center}
+.portal-welcome-actions{position:absolute;z-index:2;left:50%;bottom:clamp(24px,6vh,58px);transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:13px;width:min(92%,520px)}
+.portal-welcome-actions .tool-btn{min-width:190px;padding:14px 20px;border-radius:8px;font-size:12px;box-shadow:0 5px 18px #06170f55}
+.portal-welcome-actions .welcome-primary{background:var(--green);border:1px solid var(--gold);color:var(--gold-light)}
+.portal-welcome-actions .welcome-primary:hover{background:var(--green3)}
+.portal-welcome-actions .welcome-secondary{background:#fffdf8;border:1px solid var(--gold);color:var(--green)}
+.portal-welcome-actions .welcome-secondary:hover{background:#eee7d8}
+@media(max-width:700px){
+ .portal-welcome{min-height:calc(100svh - 112px);height:calc(100svh - 112px)}
+ .portal-welcome-picture img{height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center}
+ .portal-welcome-actions{bottom:clamp(22px,5vh,42px);gap:9px;width:calc(100% - 28px)}
+ .portal-welcome-actions .tool-btn{min-width:0;flex:1;padding:13px 8px;font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){.portal-welcome-actions .tool-btn{transition:background .2s,border-color .2s,transform .2s}.portal-welcome-actions .tool-btn:active{transform:translateY(1px)}}
+
 </style>
 </head>
 
@@ -693,18 +714,18 @@ footer strong {
   </div>
 </header>
 
-<section class="cover">
-  <img
-    src="C6F64D0B-6096-4E38-9748-C2ED64401AB9.jpeg"
-    alt="İspirler Ailesi kapak görseli"
-    onerror="this.style.display='none';document.getElementById('coverError').style.display='block';"
-  >
-  <div class="cover-error" id="coverError">
-    Kapak görseli bulunamadı. JPEG dosyasının index.html ile aynı klasörde olduğundan emin olun.
+<section class="portal-welcome" id="welcomeGate" aria-label="Soy ağacı portalı karşılama ekranı">
+  <picture class="portal-welcome-picture">
+    <source media="(max-width: 700px)" srcset="1C7AFC20-861E-4E9B-9098-DEAB8D5A8061.jpeg">
+    <img src="55A40C40-F78B-4EED-9FE1-477009EA5A2F.jpeg" alt="İspirler Ailesi soy ağacı portalı aile mührü ve kapak görseli">
+  </picture>
+  <div class="portal-welcome-actions">
+    <button class="tool-btn welcome-primary" id="viewTreeBtn" type="button">Soy Ağacını İncele</button>
+    <button class="tool-btn light welcome-secondary" id="welcomeLoginBtn" type="button">Giriş Yap</button>
   </div>
 </section>
 
-<main>
+<main id="treeContent" class="tree-content-hidden">
 
 <p class="intro">
   Aile büyüklerimizin hatıralarını, soy bağlarımızı ve farklı coğrafyalara
@@ -816,7 +837,7 @@ footer strong {
 
 </main>
 
-<footer>
+<footer id="portalFooter" class="tree-content-hidden">
   <strong>İSPİRLER AİLESİ</strong><br>
   Geniş ve Köklü İspirler Ailemiz<br>
   Aile tarihimizin korunması ve gelecek kuşaklara aktarılması için.
@@ -824,6 +845,19 @@ footer strong {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+
+/* PORTAL KARŞILAMA AKIŞI */
+function revealTree(){
+ const gate=document.getElementById("welcomeGate");
+ const content=document.getElementById("treeContent");
+ const footer=document.getElementById("portalFooter");
+ if(gate)gate.style.display="none";
+ if(content)content.classList.remove("tree-content-hidden");
+ if(footer)footer.classList.remove("tree-content-hidden");
+ if(content)content.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("viewTreeBtn").addEventListener("click",revealTree);
+document.getElementById("welcomeLoginBtn").addEventListener("click",()=>openLogin(false));
 
 /* AİLE VERİLERİ */
 
@@ -1405,15 +1439,17 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  await verifyAdmin(data.session);
  if(loginMode==="admin"&&!currentAdmin){loginStatus.textContent="Bu hesap yönetici yetkisine sahip değil. Üye olarak giriş yaptınız.";return;}
  loginBackdrop.classList.remove("open");document.getElementById("loginPassword").value="";
+ revealTree();
  if(currentAdmin){adminPanel.classList.add("open");adminPanel.scrollIntoView({behavior:"smooth"});}
 });
+document.getElementById("memberSignup").textContent="Hesabın yok mu? Kayıt Ol";
 document.getElementById("memberSignup").onclick=async()=>{
  const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
  if(!email||password.length<8){loginStatus.style.display="block";loginStatus.textContent="E-posta girin; şifre en az 8 karakter olmalı.";return;}
  const {data,error}=await supabaseClient.auth.signUp({email,password});
  loginStatus.style.display="block";
  if(error){loginStatus.textContent="Üyelik oluşturulamadı: "+error.message;return;}
- if(data.session){await verifyAdmin(data.session);loginBackdrop.classList.remove("open");}
+ if(data.session){await verifyAdmin(data.session);loginBackdrop.classList.remove("open");revealTree();}
  else loginStatus.textContent="Üyelik isteği alındı. E-posta adresinize gelen doğrulama bağlantısını açın; ardından giriş yapabilirsiniz.";
 };
 document.getElementById("adminLogout").onclick=async()=>{await supabaseClient.auth.signOut();currentAdmin=null;currentMember=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";memberEntryBtn.textContent="Üye Girişi / Katkı";};
