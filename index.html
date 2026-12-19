@@ -655,7 +655,7 @@ footer strong {
   Bilgiler, doğrulanma durumlarına göre değerlendirilir.
 </p>
 
-<div class="pending-legend"><span class="pending-legend-swatch" aria-hidden="true"></span><span>Soluk görünen kartlar, aile yöneticilerinin onayını bekleyen önerilerdir; henüz doğrulanmış aile kaydı değildir.</span></div>
+<div class="pending-legend" id="pendingLegend"><span class="pending-legend-swatch" aria-hidden="true"></span><span>Soluk görünen kartlar, aile yöneticilerinin onayını bekleyen önerilerdir; henüz doğrulanmış aile kaydı değildir.</span></div>
 
 <div class="toolbar">
   <div class="search-wrap">
@@ -681,7 +681,7 @@ footer strong {
 <form id="personForm"><input type="hidden" id="personId"><div class="admin-grid">
 <div class="admin-field"><label for="personName">Adı soyadı *</label><input id="personName" required></div>
 <div class="admin-field"><label for="personNickname">Lakabı</label><input id="personNickname"></div>
-<div class="admin-field"><label for="personBranch">Aile kolu *</label><select id="personBranch" required></select></div>
+<div class="admin-field"><label for="personBranch">Aile kolu *</label><select id="personBranch" required></select></div><div class="admin-field"><label for="personTitle">Kart unvanı</label><select id="personTitle"><option value="Aile ferdi">Aile ferdi</option><option value="Aile büyüğü">Aile büyüğü</option></select></div>
 <div class="admin-field"><label for="personFather">Babası</label><select id="personFather"><option value="">Belirtilmedi</option></select></div>
 <div class="admin-field"><label for="personSpouses">Eşleri (birden fazla seçilebilir)</label><select id="personSpouses" multiple size="5" aria-describedby="spouseHelp"></select><small id="spouseHelp">Birden fazla eş seçmek için Ctrl (Mac'te ⌘) tuşunu basılı tutun.</small></div>
 <div class="admin-field"><label for="personBirth">Doğum tarihi</label><input id="personBirth" type="date"></div>
@@ -706,10 +706,10 @@ footer strong {
 <div class="admin-field"><label for="contributionNickname">Lakabı</label><input id="contributionNickname" maxlength="120"></div>
 <div class="admin-grid">
 <div class="admin-field"><label for="contributionBirth">Doğum tarihi</label><input id="contributionBirth" type="date"></div>
-<div class="admin-field"><label for="contributionDeath">Vefat tarihi</label><input id="contributionDeath" type="date"></div>
+<div class="admin-field"><label for="contributionDeath">Vefat tarihi *</label><input id="contributionDeath" type="date" required></div>
 <div class="admin-field"><label for="contributionPlace">Doğum / yerleşim yeri</label><input id="contributionPlace" maxlength="180"></div>
 <div class="admin-field"><label for="contributionBranch">Aile kolu</label><select id="contributionBranch"></select></div></div>
-<div class="admin-field"><label for="contributionExplanation">Açıklama / kaynak bilgisi</label><textarea id="contributionExplanation" maxlength="2000"></textarea></div>
+<div class="admin-status" style="border-left:4px solid #b78a32;background:#fbf3df;color:#5d4a24;line-height:1.7"><strong>⚠️ KVKK ve kişisel verilerin korunması</strong><br>Bu soy ağacı tarihsel nitelikte bir aile arşividir; yaşayan kişileri kapsamaz. Lütfen yalnızca vefat etmiş aile büyüklerine ait kayıtları ekleyin. Vefat tarihini girmeden öneri gönderemezsiniz. Bilgilerin doğruluğundan ve paylaşım hakkınızdan emin olun. Yaşayan kişilere ait kişisel verilerin izinsiz paylaşılması hukuki sorumluluk doğurabilir.</div><div class="admin-field"><label for="contributionExplanation">Açıklama / kaynak bilgisi</label><textarea id="contributionExplanation" maxlength="2000"></textarea></div>
 <div class="admin-actions"><button class="tool-btn" id="contributionSubmit" type="submit">Onaya gönder</button><button class="tool-btn light" id="contributionCancel" type="button">Vazgeç</button></div>
 <div class="admin-status" id="contributionStatus" style="display:none"></div>
 </form></div>
@@ -747,6 +747,8 @@ footer strong {
 </aside>
 
 </div>
+
+<div class="info-box" id="memberNotice" style="text-align:center"><strong style="font-size:14px">Soy ağacı çalışmasının tamamını görmek için lütfen üye olun.</strong><br><br>Bu çalışma, aile büyüklerimizin geçmişini belgelemeyi amaçlayan tarihsel nitelikte bir aile arşividir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde yaşayan kişilere ait kayıtları kapsamaz; yaşayan kişilerin bilgileri bu soy ağacına eklenmemelidir.</div>
 
 <div class="info-box">
   <strong>Arşiv ve bilgi güvenliği</strong><br>
@@ -1088,7 +1090,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     const node = {
       id:"person-" + person.id, personId:person.id, branchId:person.branch_id, code:"KİŞİ-" + person.id.slice(-6),
       name:person.full_name,
-      type:["Ali Kahya","Yirik İbrahim Ağa","Etbaş Mehmet İspir"].includes(person.full_name) ? "Aile büyüğü" : "Aile ferdi",
+      type:person.display_title || "Aile ferdi",
       birth:formatLiveDate(person.birth_date),
       death:formatLiveDate(person.death_date),
       location:person.birth_place || "",
@@ -1296,10 +1298,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
 }
 
 async function loadLiveFamilyData() {
-  const headers = {
-    apikey:SUPABASE_PUBLISHABLE_KEY,
-    Authorization:"Bearer " + SUPABASE_PUBLISHABLE_KEY
-  };
+  const {data:sessionData}=await supabaseClient.auth.getSession();
+  const accessToken=sessionData.session?.access_token || SUPABASE_PUBLISHABLE_KEY;
+  const headers={apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+accessToken};
 
   const request = async (table, query) => {
     const response = await fetch(
@@ -1313,7 +1314,7 @@ async function loadLiveFamilyData() {
   try {
     const [branches, persons, relationships] = await Promise.all([
       request("family_branches","select=id,name,parent_id,sort_order,description&order=sort_order.asc,name.asc"),
-      request("persons","select=id,full_name,nickname,birth_date,death_date,birth_place,notes,branch_id&order=full_name.asc"),
+      request("persons","select=id,full_name,nickname,birth_date,death_date,birth_place,notes,branch_id,display_title&order=full_name.asc"),
       request("relationships","select=person_id,related_person_id,relationship_type")
     ]);
     if (!branches.length) throw new Error("Aile kolu kaydı bulunamadı.");
@@ -1354,13 +1355,13 @@ document.getElementById("loginCancel").onclick=()=>loginBackdrop.classList.remov
 loginBackdrop.addEventListener("click",e=>{if(e.target===loginBackdrop)loginBackdrop.classList.remove("open");});
 adminEntryBtn.onclick=()=>{if(currentAdmin){adminPanel.classList.toggle("open");if(adminPanel.classList.contains("open"))adminPanel.scrollIntoView({behavior:"smooth"});}else openLogin(true);};
 async function verifyAdmin(session){
- if(!session?.user){currentMember=null;currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";memberEntryBtn.textContent="Üye Girişi / Katkı";return false;}
+ if(!session?.user){currentMember=null;currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";memberEntryBtn.textContent="Üye Girişi / Katkı";document.getElementById("memberNotice").style.display="";document.getElementById("pendingLegend").style.display="none";await loadLiveFamilyData();return false;}
  currentMember=session.user;memberEntryBtn.textContent="Üye: "+(session.user.email||"Hesabım");
  const {data,error}=await supabaseClient.from("admin_roles").select("role").eq("user_id",session.user.id).maybeSingle();
- if(error||!data||!["owner","admin"].includes(data.role)){currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";return false;}
+ if(error||!data||!["owner","admin"].includes(data.role)){currentAdmin=null;currentAdminRole=null;adminPanel.classList.remove("open");adminEntryBtn.textContent="Yönetici Girişi";document.getElementById("memberNotice").style.display="none";document.getElementById("pendingLegend").style.display="";await loadLiveFamilyData();return false;}
  currentAdmin=session.user;currentAdminRole=data.role;adminEntryBtn.textContent="Yönetim Paneli";
  document.getElementById("adminIdentity").textContent=(session.user.email||"")+(data.role==="owner"?" · Ana yönetici":" · Yönetici");
- await loadAdminData();return true;
+ await loadAdminData();document.getElementById("memberNotice").style.display="none";document.getElementById("pendingLegend").style.display="";await loadLiveFamilyData();return true;
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();const b=document.getElementById("loginSubmit");b.disabled=true;loginStatus.style.display="block";loginStatus.textContent="Giriş doğrulanıyor…";
@@ -1386,7 +1387,7 @@ async function loadAdminData(){
  if(!currentAdmin)return;adminMessage("Supabase yönetici verileri yükleniyor…");
  const [br,pe,re,sg]=await Promise.all([
   supabaseClient.from("family_branches").select("id,name,parent_id,sort_order").order("sort_order"),
-  supabaseClient.from("persons").select("id,full_name,nickname,birth_date,death_date,birth_place,notes,branch_id").order("full_name"),
+  supabaseClient.from("persons").select("id,full_name,nickname,birth_date,death_date,birth_place,notes,branch_id,display_title").order("full_name"),
   supabaseClient.from("relationships").select("person_id,related_person_id,relationship_type"),
   supabaseClient.from("person_suggestions").select("id,contributor_name,suggested_name,relationship_type,related_person_id,related_suggestion_id,explanation").eq("status","pending").order("created_at")
  ]);
@@ -1395,6 +1396,7 @@ async function loadAdminData(){
  document.getElementById("personBranch").innerHTML='<option value="">Kol seçin</option>'+adminBranches.map(x=>'<option value="'+x.id+'">'+escAdmin(x.name)+'</option>').join("");
  document.getElementById("personFather").innerHTML='<option value="">Belirtilmedi</option>'+adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
  document.getElementById("personSpouses").innerHTML=adminPeople.map(x=>'<option value="'+x.id+'">'+escAdmin(x.full_name)+'</option>').join("");
+ document.getElementById("personDeath").required=currentAdminRole!=="owner";
  renderAdminPeople();renderAdminSuggestions(sg.data||[]);
  adminMessage("Supabase bağlantısı aktif · "+adminPeople.length+" kişi · "+adminBranches.length+" kol · "+(sg.data||[]).length+" bekleyen katkı.");
 }
@@ -1408,7 +1410,7 @@ document.getElementById("adminPersonSearch").addEventListener("input",renderAdmi
 function editAdminPerson(id){
  const p=adminPeople.find(x=>x.id===id);if(!p)return;
  document.getElementById("personId").value=p.id;document.getElementById("personName").value=p.full_name||"";
- document.getElementById("personNickname").value=p.nickname||"";document.getElementById("personBranch").value=p.branch_id||"";
+ document.getElementById("personNickname").value=p.nickname||"";document.getElementById("personBranch").value=p.branch_id||"";document.getElementById("personTitle").value=p.display_title||"Aile ferdi";
  document.getElementById("personBirth").value=p.birth_date||"";document.getElementById("personDeath").value=p.death_date||"";
  document.getElementById("personPlace").value=p.birth_place||"";document.getElementById("personNotes").value=p.notes||"";
  const parent=adminRelationships.find(r=>r.related_person_id===id&&r.relationship_type==="parent");
@@ -1420,7 +1422,8 @@ function editAdminPerson(id){
 document.getElementById("personForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentAdmin)return;
  const id=document.getElementById("personId").value;
- const payload={full_name:document.getElementById("personName").value.trim(),nickname:document.getElementById("personNickname").value.trim()||null,branch_id:document.getElementById("personBranch").value,birth_date:document.getElementById("personBirth").value||null,death_date:document.getElementById("personDeath").value||null,birth_place:document.getElementById("personPlace").value.trim()||null,notes:document.getElementById("personNotes").value.trim()||null};
+ const payload={full_name:document.getElementById("personName").value.trim(),nickname:document.getElementById("personNickname").value.trim()||null,branch_id:document.getElementById("personBranch").value,birth_date:document.getElementById("personBirth").value||null,death_date:document.getElementById("personDeath").value||null,birth_place:document.getElementById("personPlace").value.trim()||null,notes:document.getElementById("personNotes").value.trim()||null,display_title:document.getElementById("personTitle").value};
+ if(currentAdminRole!=="owner"&&!payload.death_date){adminMessage("Vefat tarihi zorunludur. Ölüm tarihi olmadan kişi ekleme yetkisi yalnızca site sahibindedir.",true);return;}
  if(!payload.full_name||!payload.branch_id){adminMessage("Ad ve aile kolu zorunludur.",true);return;}
  const result=id?await supabaseClient.from("persons").update(payload).eq("id",id).select().single():await supabaseClient.from("persons").insert({...payload,created_by:currentAdmin.id}).select().single();
  if(result.error){adminMessage("Kayıt hatası: "+result.error.message,true);return;}
@@ -1473,17 +1476,19 @@ function openContribution(node){
 }
 document.getElementById("contributionForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!currentMember){document.getElementById("contributionStatus").textContent="Katkı göndermek için üye girişi yapmalısınız.";return;}
+ if(!currentMember){document.getElementById("contributionStatus").style.display="block";document.getElementById("contributionStatus").textContent="Katkı göndermek için üye girişi yapmalısınız.";return;}
+ const deathValue=document.getElementById("contributionDeath").value;
+ if(!deathValue){const status=document.getElementById("contributionStatus");status.style.display="block";status.textContent="Vefat tarihi zorunludur. Yaşayan kişileri bu soy ağacına eklemeyiniz.";document.getElementById("contributionDeath").focus();return;}
  const relatedPerson=document.getElementById("contributionRelatedPerson").value||null;
  const relatedSuggestion=document.getElementById("contributionRelatedSuggestion").value||null;
  if(!relatedPerson&&!relatedSuggestion){document.getElementById("contributionStatus").textContent="Bağ kurulacak kişi bulunamadı.";return;}
- const payload={contributor_id:currentMember.id,contributor_name:currentMember.email,suggested_name:document.getElementById("contributionName").value.trim(),nickname:document.getElementById("contributionNickname").value.trim()||null,birth_date:document.getElementById("contributionBirth").value||null,death_date:document.getElementById("contributionDeath").value||null,location_text:document.getElementById("contributionPlace").value.trim()||null,branch_id:document.getElementById("contributionBranch").value||null,related_person_id:relatedPerson,related_suggestion_id:relatedSuggestion,relationship_type:document.getElementById("contributionRelation").value,relationship_degree:document.getElementById("contributionRelation").value,explanation:document.getElementById("contributionExplanation").value.trim()||null,status:"pending"};
+ const payload={contributor_id:currentMember.id,contributor_name:currentMember.email,suggested_name:document.getElementById("contributionName").value.trim(),nickname:document.getElementById("contributionNickname").value.trim()||null,birth_date:document.getElementById("contributionBirth").value||null,death_date:document.getElementById("contributionDeath").value,location_text:document.getElementById("contributionPlace").value.trim()||null,branch_id:document.getElementById("contributionBranch").value||null,related_person_id:relatedPerson,related_suggestion_id:relatedSuggestion,relationship_type:document.getElementById("contributionRelation").value,relationship_degree:document.getElementById("contributionRelation").value,explanation:document.getElementById("contributionExplanation").value.trim()||null,status:"pending"};
  if(!payload.suggested_name){document.getElementById("contributionStatus").textContent="Adı soyadı zorunludur.";return;}
  const button=document.getElementById("contributionSubmit");button.disabled=true;
  const {error}=await supabaseClient.from("person_suggestions").insert(payload);button.disabled=false;
  const status=document.getElementById("contributionStatus");status.style.display="block";
  if(error){status.textContent="Öneri gönderilemedi: "+error.message;return;}
- status.textContent="Katkınız alındı. Yeni kart, yönetici onayına kadar saydam olarak ağaçta görünecek.";
+ status.textContent="Katkınız alındı. Önerinizi yalnızca siz ve aile yöneticileri görebilir. Yönetici onaylarsa tüm üyelerin ağacında görünür."
  await loadLiveFamilyData();setTimeout(()=>contributionBackdrop.classList.remove("open"),1100);
 });
 
@@ -1605,14 +1610,19 @@ function createCard(node,depth) {
   return li;
 }
 
+function filterPublicTreeNode(node){
+  if(node.isPendingSuggestion)return null;
+  if(node.personId && (node.type!=="Aile büyüğü" || !node.death))return null;
+  if(node.children)node.children=node.children.map(filterPublicTreeNode).filter(Boolean);
+  return node;
+}
 function renderTree() {
   treeRoot.innerHTML = "";
 
   const ul = document.createElement("ul");
 
-  familyData.forEach(node => {
-    ul.append(createCard(node,0));
-  });
+  const visibleData=!currentMember?familyData.map(filterPublicTreeNode).filter(Boolean):familyData;
+  visibleData.forEach(node => { ul.append(createCard(node,0)); });
 
   treeRoot.append(ul);
   applySearch();
