@@ -1,15 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c22">
-<title>İspirler Ailesi | Soy Ağacı Portalı</title>
-<meta name="description" content="İspirler Ailesi'nin soy ağacı, aile kolları ve tarihî aile arşivi.">
+<title>İspirler Ailesi | Soy Ağacı</title>
+<meta name="description" content="İspirler Ailesi dijital soy ağacı ve aile arşivi.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -27,9 +25,9 @@
   --shadow:0 8px 25px rgba(0,0,0,.11);
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
-html { scroll-behavior:smooth; }
+html {scroll-behavior:smooth}
 
 body {
   margin:0;
@@ -38,8 +36,8 @@ body {
   font-family:Inter,Arial,sans-serif;
 }
 
-button,input { font:inherit; }
-button { cursor:pointer; }
+button,input {font:inherit}
+button {cursor:pointer}
 
 /* ÜST BAŞLIK */
 
@@ -87,12 +85,11 @@ button { cursor:pointer; }
   letter-spacing:1.5px;
 }
 
-/* KAPAK GÖRSELİ */
+/* KAPAK */
 
 .cover {
   width:100%;
   background:var(--green);
-  padding:0;
   overflow:hidden;
   border-bottom:3px solid var(--gold);
   text-align:center;
@@ -173,9 +170,7 @@ main {
   transition:.2s;
 }
 
-.tool-btn:hover {
-  background:var(--green3);
-}
+.tool-btn:hover {background:var(--green3)}
 
 .tool-btn.light {
   background:#fffdf8;
@@ -183,11 +178,9 @@ main {
   border-color:#cfc3a9;
 }
 
-.tool-btn.light:hover {
-  background:#eee7d8;
-}
+.tool-btn.light:hover {background:#eee7d8}
 
-/* SAYFA YERLEŞİMİ */
+/* YERLEŞİM */
 
 .workspace {
   display:grid;
@@ -240,8 +233,7 @@ main {
   min-height:450px;
   overflow:auto;
   padding:35px 25px 60px;
-  background:
-    radial-gradient(ellipse at top,#f8f4e9,#fffdf8 75%);
+  background:radial-gradient(ellipse at top,#f8f4e9,#fffdf8 75%);
   cursor:grab;
   overscroll-behavior:contain;
 }
@@ -290,23 +282,20 @@ main {
   border-top:1px solid var(--line);
 }
 
-.tree li::before { right:50%; }
+.tree li::before {right:50%}
+
 .tree li::after {
   left:50%;
   border-left:1px solid var(--line);
 }
 
 .tree li:only-child::before,
-.tree li:only-child::after {
-  display:none;
-}
+.tree li:only-child::after {display:none}
 
-.tree li:only-child { padding-top:0; }
+.tree li:only-child {padding-top:0}
 
 .tree li:first-child::before,
-.tree li:last-child::after {
-  border:0;
-}
+.tree li:last-child::after {border:0}
 
 .tree li:last-child::before {
   border-right:1px solid var(--line);
@@ -362,9 +351,7 @@ main {
   border-color:var(--gold);
 }
 
-.person-card.sub-card {
-  background:#f1eadb;
-}
+.person-card.sub-card {background:#f1eadb}
 
 .person-code {
   display:block;
@@ -376,9 +363,7 @@ main {
 }
 
 .root-card .person-code,
-.main-card .person-code {
-  color:var(--gold-light);
-}
+.main-card .person-code {color:var(--gold-light)}
 
 .person-name {
   display:block;
@@ -396,9 +381,7 @@ main {
 }
 
 .root-card .person-dates,
-.main-card .person-dates {
-  color:#e1d8c4;
-}
+.main-card .person-dates {color:#e1d8c4}
 
 .person-type {
   display:inline-block;
@@ -433,24 +416,14 @@ main {
   line-height:20px;
 }
 
-.tree li.collapsed > ul {
-  display:none;
-}
-
-.tree li.search-hidden {
-  display:none !important;
-}
+.tree li.collapsed > ul {display:none}
+.tree li.search-hidden {display:none!important}
 
 /* DETAY PANELİ */
 
-.detail-panel {
-  position:sticky;
-  top:12px;
-}
+.detail-panel {position:sticky;top:12px}
 
-.detail-content {
-  padding:20px;
-}
+.detail-content {padding:20px}
 
 .detail-emblem {
   display:grid;
@@ -487,9 +460,7 @@ main {
   background:#e8dfce;
 }
 
-.detail-row {
-  margin:12px 0;
-}
+.detail-row {margin:12px 0}
 
 .detail-label {
   display:block;
@@ -537,8 +508,8 @@ main {
   line-height:1.8;
 }
 
-.info-box strong { color:#5b4b2b; }
-.info-box a { color:#705b2d; font-weight:700; }
+.info-box strong {color:#5b4b2b}
+.info-box a {color:#705b2d;font-weight:700}
 
 .no-results {
   display:none;
@@ -566,47 +537,27 @@ footer strong {
   letter-spacing:1.5px;
 }
 
-/* MOBİL UYUMLULUK */
+/* MOBİL */
 
 @media(max-width:900px) {
-  .workspace {
-    grid-template-columns:1fr;
-  }
-
-  .detail-panel {
-    position:static;
-  }
+  .workspace {grid-template-columns:1fr}
+  .detail-panel {position:static}
 }
 
 @media(max-width:600px) {
-  .header-inner { padding:13px; }
-  .brand-emblem { width:48px; height:48px; font-size:19px; }
-  .brand h1 { font-size:20px; }
-  .brand p { font-size:10px; }
-
-  .cover img {
-    max-height:none;
-    width:100%;
-  }
-
-  main { padding:17px 10px 40px; }
-
-  .tree-viewport {
-    min-height:350px;
-    padding:25px 12px 40px;
-  }
-
-  .person-card { width:160px; }
-  .person-card.root-card { width:190px; }
-  .tree li { padding-left:5px; padding-right:5px; }
-
-  .panel-heading { padding:13px; }
-  .panel-heading h2 { font-size:13px; }
-
-  .tool-btn {
-    padding:10px;
-    font-size:10px;
-  }
+  .header-inner {padding:13px}
+  .brand-emblem {width:48px;height:48px;font-size:19px}
+  .brand h1 {font-size:20px}
+  .brand p {font-size:10px}
+  .cover img {max-height:none;width:100%}
+  main {padding:17px 10px 40px}
+  .tree-viewport {min-height:350px;padding:25px 12px 40px}
+  .person-card {width:160px}
+  .person-card.root-card {width:190px}
+  .tree li {padding-left:5px;padding-right:5px}
+  .panel-heading {padding:13px}
+  .panel-heading h2 {font-size:13px}
+  .tool-btn {padding:10px;font-size:10px}
 }
 </style>
 </head>
@@ -623,7 +574,6 @@ footer strong {
   </div>
 </header>
 
-<!-- KAPAK GÖRSELİ: DOSYA ADI AYNEN KORUNMALIDIR -->
 <section class="cover">
   <img
     src="C6F64D0B-6096-4E38-9748-C2ED64401AB9.jpeg"
@@ -645,7 +595,9 @@ footer strong {
 
 <div class="toolbar">
   <div class="search-wrap">
-    <input id="searchInput" type="search" placeholder="İsim, soyadı veya yerleşim ara..." aria-label="Soy ağacında ara">
+    <input id="searchInput" type="search"
+      placeholder="İsim, soyadı veya yerleşim ara..."
+      aria-label="Soy ağacında ara">
   </div>
 
   <button class="tool-btn" id="zoomIn">＋ Yakınlaştır</button>
@@ -709,213 +661,244 @@ footer strong {
 </footer>
 
 <script>
-/*
-  AİLE VERİLERİ
-  Yeni kişi ve kollar bu veri yapısına eklenebilir.
-  Bu sürüm ziyaretçiler için salt okunurdur.
-*/
+
+/* AİLE VERİLERİ */
 
 const familyData = [
-  {
-    id:"kok",
-    code:"ISP-001",
-    name:"İspirler Ailesi",
-    type:"Aile arşivi",
-    note:"Geniş ve Köklü İspirler Ailemiz.",
-    children:[
-      {
-        id:"cukurova",
-        code:"C-001",
-        name:"Çukurova Kolu",
-        type:"Ana aile kolu",
-        note:"Kadirli, Andırın ve Göksun çevresindeki aile kolları.",
-        children:[
-          {
-            id:"kadirli",
-            code:"C-KAD-001",
-            name:"Kadirli Kolu",
-            type:"Alt kol",
-            children:[
-              {
-                id:"kosepinari",
-                code:"K-KSP-001",
-                name:"Kösepınarı Kolu",
-                type:"Yerleşim kolu",
-                note:"Kösepınarı ve Fındıcak çevresindeki aile kayıtları.",
-                children:[
-                  {
-                    id:"ali-kahya",
-                    code:"K-KSP-002",
-                    name:"Ali Kahya",
-                    type:"Aile büyüğü",
-                    location:"Kösepınarı",
-                    spouse:"Medine",
-                    note:"Kösepınarı'nda yaşamış ve burada vefat etmiştir. Yaklaşık 12 yıl askerlik yaptığına ilişkin aile anlatısı bulunmakla birlikte bu süre henüz kesin olarak doğrulanmamıştır.",
-                    children:[
-                      {
-                        id:"ispir-aga",
-                        code:"K-KSP-003",
-                        name:"İsbir Ahmet İspir (İspir Ağa)",
-                        type:"Aile büyüğü",
-                        birth:"01.07.1881",
-                        death:"01.02.1946",
-                        location:"Kars (Kadirli)",
-                        father:"Ali Kahya",
-                        mother:"Ayşe",
-                        spouse:"Hürü (01.07.1899 – 09.06.1954)",
-                        note:"Aile kayıtlarında İspir Ağa olarak anılır. Doğum yeri eski kayıtlarda Kars olarak geçmektedir; tarihî Kadirli kaydıyla birlikte değerlendirilmelidir."
-                      },
-                      {
-                        id:"mustafa-aga",
-                        code:"K-KSP-004",
-                        name:"Mustafa Ağa (Öndaş)",
-                        type:"Aile büyüğü",
-                        birth:"01.08.1884",
-                        death:"20.06.1928",
-                        father:"Ali Kahya",
-                        spouse:"Emiş Öndeş née Kocaboğa (01.08.1896 – 10.12.1991)",
-                        note:"Öndaş aile koluyla bağlantılı aile büyüğüdür."
-                      },
-                      {
-                        id:"hasan",
-                        code:"K-KSP-005",
-                        name:"Koca Hasan İspir",
-                        type:"Aile büyüğü",
-                        father:"Ali Kahya",
-                        note:"Ali Kahya'nın oğullarından biridir."
-                      },
-                      {
-                        id:"mehmet",
-                        code:"K-KSP-006",
-                        name:"Koca Mehmet İspir",
-                        type:"Aile büyüğü",
-                        father:"Ali Kahya",
-                        note:"Ali Kahya'nın oğullarından biridir."
-                      },
-                      {
-                        id:"haci-musa",
-                        code:"K-KSP-007",
-                        name:"Hacı Musa İspir",
-                        type:"Aile büyüğü",
-                        father:"Ali Kahya",
-                        note:"Toroslar ve Çukurova çevresindeki tarihî aile anlatılarında adı geçen aile büyüğüdür."
-                      }
-                    ]
-                  },
-                  {
-                    id:"yirik-ibrahim",
-                    code:"K-KSP-008",
-                    name:"Yirik İbrahim Ağa",
-                    type:"Aile büyüğü",
-                    father:"Yirik Ahmet Kahya (?)",
-                    note:"Ali Kahya ile aynı Kösepınarı aile ağacında değerlendirilmektedir. Baba bağlantısına ilişkin bilgi henüz kesinleştirilmemiştir."
-                  }
-                ]
-              },
-              {
-                id:"kesikkeli",
-                code:"K-KSK-001",
-                name:"Kesikkeli Kolu",
-                type:"Yerleşim kolu",
-                note:"Kesikkeli çevresindeki aile kayıtları. Yeni bilgiler doğrulandıkça eklenecektir."
-              }
-            ]
-          },
-          {
-            id:"andirin",
-            code:"C-AND-001",
-            name:"Andırın Kolu",
-            type:"Alt kol",
-            children:[
-              {
-                id:"boztoprakli",
-                code:"C-AND-BZT-001",
-                name:"Boztopraklı Kolu",
-                type:"Yerleşim kolu",
-                children:[
-                  {
-                    id:"huseyin",
-                    code:"C-AND-BZT-002",
-                    name:"Hüseyin İspir",
-                    type:"Aile büyüğü",
-                    birth:"05.01.1930",
-                    death:"13.11.2022",
-                    father:"Mehmet İspir",
-                    mother:"Ümmü İspir",
-                    note:"Mehmet İspir ve Ümmü İspir'in oğludur. Oğlu Halil İspir'dir.",
-                    children:[
-                      {
-                        id:"halil",
-                        code:"C-AND-BZT-003",
-                        name:"Halil İspir",
-                        type:"Aile ferdi",
-                        father:"Hüseyin İspir"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id:"goksun",
-            code:"C-GOK-001",
-            name:"Göksun Kolu",
-            type:"Alt kol",
-            children:[
-              {
-                id:"etbas",
-                code:"C-GOK-002",
-                name:"Etbaş Mehmet İspir",
-                type:"Aile büyüğü",
-                location:"Göksun",
-                note:"Göksun kolunun bilinen aile büyüklerinden biridir. Soy bağlantıları araştırma ve belge çalışmalarıyla genişletilecektir."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id:"harput",
-        code:"H-001",
-        name:"Harput Kolu",
-        type:"Ana aile kolu",
-        note:"Elazığ ve tarihî Harput çevresindeki aile kayıtları. Diğer kollarla bağlantılar belgeyle doğrulanmadan kurulmaz.",
-        children:[
-          {
-            id:"elazig",
-            code:"H-ELZ-001",
-            name:"Elazığ Kolu",
-            type:"Yerleşim kolu"
-          }
-        ]
-      },
-      {
-        id:"kilis",
-        code:"K-001",
-        name:"Kilis Aile Arşivi",
-        type:"Ayrı bölgesel kayıt",
-        note:"Barak bölgesi ve Polateli çevresindeki aile kayıtlarıdır. Çukurova ve Harput ana kollarıyla soy bağlantısı henüz kesinleştirilmemiştir.",
-        children:[
-          {
-            id:"barak",
-            code:"K-BRK-001",
-            name:"Barak Bölgesi",
-            type:"Bölgesel kayıt",
-            note:"Gaziantep ve Kilis Barak Ovası çevresindeki aile kayıtları."
-          },
-          {
-            id:"polateli",
-            code:"K-PLT-001",
-            name:"Polateli",
-            type:"Bölgesel kayıt",
-            note:"Kilis Polateli çevresindeki aile kayıtları."
-          }
-        ]
-      }
-    ]
-  }
+{
+  id:"kok",
+  code:"ISP-001",
+  name:"İspirler Ailesi",
+  type:"Aile arşivi",
+  note:"Geniş ve Köklü İspirler Ailemiz.",
+  children:[
+
+    {
+      id:"cukurova",
+      code:"C-001",
+      name:"Çukurova–Maraş Kolu",
+      type:"Ana aile kolu",
+      note:"Kadirli, Andırın, Göksun ve Elbistan çevresindeki aile kollarını kapsar.",
+      children:[
+
+        {
+          id:"kadirli",
+          code:"C-KAD-001",
+          name:"Kadirli Kolu",
+          type:"Alt kol",
+          children:[
+
+            {
+              id:"kosepinari",
+              code:"K-KSP-001",
+              name:"Kösepınarı Kolu",
+              type:"Yerleşim kolu",
+              note:"Kösepınarı ve Fındıcak çevresindeki aile kayıtları.",
+              children:[
+
+                {
+                  id:"ali-kahya",
+                  code:"K-KSP-002",
+                  name:"Ali Kahya",
+                  type:"Aile büyüğü",
+                  location:"Kösepınarı",
+                  spouse:"Medine",
+                  note:"Kösepınarı'nda yaşamış ve burada vefat etmiştir. Yaklaşık 12 yıl askerlik yaptığına ilişkin aile anlatısı bulunmakla birlikte bu süre henüz kesin olarak doğrulanmamıştır.",
+                  children:[
+
+                    {
+                      id:"ispir-aga",
+                      code:"K-KSP-003",
+                      name:"İsbir Ahmet İspir (İspir Ağa)",
+                      type:"Aile büyüğü",
+                      birth:"01.07.1881",
+                      death:"01.02.1946",
+                      location:"Kars (Kadirli)",
+                      father:"Ali Kahya",
+                      mother:"Ayşe",
+                      spouse:"Hürü (01.07.1899 – 09.06.1954)",
+                      note:"Aile kayıtlarında İspir Ağa olarak anılır. Doğum yeri eski kayıtlarda Kars olarak geçmektedir; tarihî Kadirli kaydıyla birlikte değerlendirilmelidir."
+                    },
+
+                    {
+                      id:"mustafa-aga",
+                      code:"K-KSP-004",
+                      name:"Mustafa Ağa (Öndaş)",
+                      type:"Aile büyüğü",
+                      birth:"01.08.1884",
+                      death:"20.06.1928",
+                      father:"Ali Kahya",
+                      spouse:"Emiş Öndeş née Kocaboğa (01.08.1896 – 10.12.1991)",
+                      note:"Öndaş aile koluyla bağlantılı aile büyüğüdür."
+                    },
+
+                    {
+                      id:"mehmet",
+                      code:"K-KSP-005",
+                      name:"Koca Mehmet İspir",
+                      type:"Aile büyüğü",
+                      father:"Ali Kahya",
+                      children:[
+                        {
+                          id:"hasan",
+                          code:"K-KSP-006",
+                          name:"Koca Hasan İspir",
+                          type:"Aile büyüğü",
+                          father:"Koca Mehmet İspir"
+                        }
+                      ]
+                    },
+
+                    {
+                      id:"haci-musa",
+                      code:"K-KSP-007",
+                      name:"Hacı Musa İspir",
+                      type:"Aile büyüğü",
+                      father:"Ali Kahya",
+                      note:"Toroslar ve Çukurova çevresindeki tarihî aile anlatılarında adı geçen aile büyüğüdür."
+                    }
+
+                  ]
+                },
+
+                {
+                  id:"yirik-ibrahim",
+                  code:"K-KSP-008",
+                  name:"Yirik İbrahim Ağa",
+                  type:"Aile büyüğü",
+                  father:"Yirik Ahmet Kahya (?)",
+                  note:"Kösepınarı kayıtlarında ayrı bir aile büyüğü olarak yer alır. Baba bağlantısına ilişkin bilgi henüz kesinleştirilmemiştir."
+                }
+
+              ]
+            },
+
+            {
+              id:"kesikkeli",
+              code:"K-KSK-001",
+              name:"Kesikkeli Kolu",
+              type:"Yerleşim kolu",
+              note:"Kesikkeli çevresindeki aile kayıtları. Yeni bilgiler doğrulandıkça eklenecektir."
+            }
+
+          ]
+        },
+
+        {
+          id:"andirin",
+          code:"C-AND-001",
+          name:"Andırın Kolu",
+          type:"Alt kol",
+          children:[
+
+            {
+              id:"boztoprakli",
+              code:"C-AND-BZT-001",
+              name:"Boztopraklı Kolu",
+              type:"Yerleşim kolu",
+              children:[
+
+                {
+                  id:"huseyin",
+                  code:"C-AND-BZT-002",
+                  name:"Hüseyin İspir",
+                  type:"Aile büyüğü",
+                  birth:"05.01.1930",
+                  death:"13.11.2022",
+                  father:"Mehmet İspir",
+                  mother:"Ümmü İspir",
+                  note:"Mehmet İspir ve Ümmü İspir'in oğludur. Oğlu Halil İspir'dir.",
+                  children:[
+                    {
+                      id:"halil",
+                      code:"C-AND-BZT-003",
+                      name:"Halil İspir",
+                      type:"Aile ferdi",
+                      father:"Hüseyin İspir"
+                    }
+                  ]
+                }
+
+              ]
+            }
+
+          ]
+        },
+
+        {
+          id:"goksun",
+          code:"C-GOK-001",
+          name:"Göksun Kolu",
+          type:"Alt kol",
+          children:[
+            {
+              id:"etbas",
+              code:"C-GOK-002",
+              name:"Etbaş Mehmet İspir",
+              type:"Aile büyüğü",
+              location:"Göksun",
+              note:"Göksun kolunun bilinen aile büyüklerinden biridir. Soy bağlantıları araştırma ve belge çalışmalarıyla genişletilecektir."
+            }
+          ]
+        },
+
+        {
+          id:"elbistan",
+          code:"C-ELB-001",
+          name:"Elbistan Kolu",
+          type:"Alt kol",
+          note:"Elbistan ve Çiçek Köyü çevresindeki aile kayıtları. Yeni bilgiler doğrulandıkça eklenecektir."
+        }
+
+      ]
+    },
+
+    {
+      id:"harput",
+      code:"H-001",
+      name:"Harput Kolu",
+      type:"Ana aile kolu",
+      note:"Elazığ ve tarihî Harput çevresindeki aile kayıtları. Diğer kollarla bağlantılar belgeyle doğrulanmadan kurulmaz.",
+      children:[
+        {
+          id:"elazig",
+          code:"H-ELZ-001",
+          name:"Elazığ Kolu",
+          type:"Yerleşim kolu"
+        }
+      ]
+    },
+
+    {
+      id:"barak",
+      code:"B-001",
+      name:"Barak Kolu",
+      type:"Ana aile kolu",
+      note:"Gaziantep ve Kilis Barak Ovası ile Polateli çevresindeki aile kayıtları.",
+      children:[
+        {
+          id:"barak-bolgesi",
+          code:"B-BRK-001",
+          name:"Barak Bölgesi",
+          type:"Bölgesel alt kol",
+          location:"Gaziantep – Kilis Barak Ovası",
+          note:"Gaziantep ve Kilis Barak Ovası çevresindeki aile kayıtları."
+        },
+        {
+          id:"polateli",
+          code:"B-PLT-001",
+          name:"Polateli",
+          type:"Yerleşim kolu",
+          location:"Kilis"
+        }
+      ]
+    }
+
+  ]
+}
 ];
+
+/* AĞACI OLUŞTURMA */
 
 const treeRoot = document.getElementById("treeRoot");
 const detailContent = document.getElementById("detailContent");
@@ -930,6 +913,7 @@ let selectedId = null;
 function findNode(id,nodes=familyData) {
   for (const node of nodes) {
     if (node.id === id) return node;
+
     if (node.children) {
       const found = findNode(id,node.children);
       if (found) return found;
@@ -975,7 +959,10 @@ function createCard(node,depth) {
 
   card.addEventListener("click",() => {
     selectedId = node.id;
-    document.querySelectorAll(".person-card").forEach(el => el.classList.remove("selected"));
+
+    document.querySelectorAll(".person-card")
+      .forEach(el => el.classList.remove("selected"));
+
     card.classList.add("selected");
     showDetails(node);
   });
@@ -991,8 +978,11 @@ function createCard(node,depth) {
 
     toggle.addEventListener("click",event => {
       event.stopPropagation();
+
       li.classList.toggle("collapsed");
-      toggle.textContent = li.classList.contains("collapsed") ? "+" : "−";
+
+      toggle.textContent =
+        li.classList.contains("collapsed") ? "+" : "−";
     });
 
     card.append(toggle);
@@ -1021,6 +1011,8 @@ function renderTree() {
   treeRoot.append(ul);
   applySearch();
 }
+
+/* KİŞİ DETAYLARI */
 
 function addDetail(label,value) {
   if (!value) return;
@@ -1067,15 +1059,15 @@ function showDetails(node) {
   addDetail("Eşi",node.spouse);
   addDetail("Yerleşim",node.location);
 
+  if (node.children && node.children.length) {
+    addDetail("Alt kayıt sayısı",String(node.children.length));
+  }
+
   if (node.note) {
     const note = document.createElement("div");
     note.className = "detail-note";
     note.textContent = node.note;
     detailContent.append(note);
-  }
-
-  if (node.children && node.children.length) {
-    addDetail("Alt kayıt sayısı",String(node.children.length));
   }
 
   if (
@@ -1086,13 +1078,19 @@ function showDetails(node) {
   ) {
     const empty = document.createElement("div");
     empty.className = "detail-note";
-    empty.textContent = "Bu kayıt için henüz ayrıntılı bilgi eklenmemiştir.";
+    empty.textContent =
+      "Bu kayıt için henüz ayrıntılı bilgi eklenmemiştir.";
     detailContent.append(empty);
   }
 }
 
+/* ARAMA */
+
 function applySearch() {
-  const query = searchInput.value.trim().toLocaleLowerCase("tr");
+  const query = searchInput.value
+    .trim()
+    .toLocaleLowerCase("tr");
+
   const items = [...treeRoot.querySelectorAll("li")];
   let matches = 0;
 
@@ -1122,18 +1120,25 @@ function applySearch() {
       while (parent) {
         parent.classList.remove("search-hidden","collapsed");
 
-        const toggle = parent.querySelector(":scope > .person-card .tree-toggle");
+        const toggle = parent.querySelector(
+          ":scope > .person-card .tree-toggle"
+        );
+
         if (toggle) toggle.textContent = "−";
 
         parent = parent.parentElement.closest("li");
       }
+
     } else {
       li.classList.add("search-hidden");
     }
   });
 
-  noResults.style.display = query && matches === 0 ? "block" : "none";
+  noResults.style.display =
+    query && matches === 0 ? "block" : "none";
 }
+
+/* YAKINLAŞTIRMA */
 
 function setZoom() {
   treeStage.style.transform = `scale(${zoom})`;
@@ -1152,8 +1157,10 @@ document.getElementById("zoomOut").addEventListener("click",() => {
 document.getElementById("zoomReset").addEventListener("click",() => {
   zoom = 1;
   setZoom();
+
   searchInput.value = "";
   selectedId = null;
+
   renderTree();
 
   detailContent.innerHTML = `
@@ -1163,24 +1170,44 @@ document.getElementById("zoomReset").addEventListener("click",() => {
       <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
     </div>`;
 
-  treeViewport.scrollTo({left:0,top:0,behavior:"smooth"});
+  treeViewport.scrollTo({
+    left:0,
+    top:0,
+    behavior:"smooth"
+  });
 });
 
+/* TÜM DALLARI AÇ / KAPAT */
+
 document.getElementById("expandAll").addEventListener("click",() => {
-  document.querySelectorAll(".tree li").forEach(li => li.classList.remove("collapsed"));
-  document.querySelectorAll(".tree-toggle").forEach(btn => btn.textContent = "−");
+  document.querySelectorAll(".tree li")
+    .forEach(li => li.classList.remove("collapsed"));
+
+  document.querySelectorAll(".tree-toggle")
+    .forEach(btn => btn.textContent = "−");
 });
 
 document.getElementById("collapseAll").addEventListener("click",() => {
   document.querySelectorAll(".tree li").forEach(li => {
-    if (li.querySelector(":scope > ul")) li.classList.add("collapsed");
+    if (li.querySelector(":scope > ul")) {
+      li.classList.add("collapsed");
+    }
   });
-  document.querySelectorAll(".tree-toggle").forEach(btn => btn.textContent = "+");
+
+  document.querySelectorAll(".tree-toggle")
+    .forEach(btn => btn.textContent = "+");
 });
+
+/* JSON YEDEKLEME */
 
 document.getElementById("jsonDownload").addEventListener("click",() => {
   const json = JSON.stringify(familyData,null,2);
-  const blob = new Blob([json],{type:"application/json;charset=utf-8"});
+
+  const blob = new Blob(
+    [json],
+    {type:"application/json;charset=utf-8"}
+  );
+
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
@@ -1193,7 +1220,7 @@ document.getElementById("jsonDownload").addEventListener("click",() => {
 
 searchInput.addEventListener("input",applySearch);
 
-/* Fare ile sürükleyerek ağacı yatay/dikey gezme */
+/* FAREYLE SÜRÜKLEME */
 
 let dragging = false;
 let startX = 0;
@@ -1206,8 +1233,10 @@ treeViewport.addEventListener("mousedown",event => {
 
   dragging = true;
   treeViewport.classList.add("dragging");
+
   startX = event.pageX - treeViewport.offsetLeft;
   startY = event.pageY - treeViewport.offsetTop;
+
   scrollLeft = treeViewport.scrollLeft;
   scrollTop = treeViewport.scrollTop;
 });
@@ -1234,7 +1263,10 @@ treeViewport.addEventListener("mousemove",event => {
   treeViewport.scrollTop = scrollTop - (y-startY);
 });
 
+/* İLK YÜKLEME */
+
 renderTree();
+
 </script>
 
 </body>
