@@ -1612,7 +1612,7 @@ function createCard(node,depth) {
 
 function filterPublicTreeNode(node){
   if(node.isPendingSuggestion)return null;
-  if(node.personId && (node.type!=="Aile büyüğü" || !node.death))return null;
+  if(node.personId && node.type!=="Aile büyüğü")return null;
   if(node.children)node.children=node.children.map(filterPublicTreeNode).filter(Boolean);
   return node;
 }
