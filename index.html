@@ -1,267 +1,994 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>İspirler Ailesi — Soy Ağacı Portalı</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0D2B1D;
-      --panel: #133324;
-      --card: #1C3A2B;
-      --line: rgba(212, 175, 55, 0.38);
-      --line-strong: #E2C35A;
-      --text: #F6F3E9;
-      --muted: #C8D6CD;
-      --gold: #DFBE4B;
-      --gold-soft: rgba(223, 190, 75, 0.16);
-      --accent: #8ED4A8;
-      --danger: #F29B9B;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 48%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    :focus-visible {
-      outline: 3px solid var(--line-strong);
-      outline-offset: 2px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(13, 43, 29, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
-    }
-    h1, h2, h3 {
-      font-family: "Cinzel", Georgia, serif;
-      letter-spacing: 0.04em;
-      margin: 0;
-      color: var(--gold);
-    }
-    h1 { font-size: 18px; font-weight: 700; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    input, select, button, textarea {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      min-height: 40px;
-    }
-    input::placeholder, textarea::placeholder { color: #A6B8AC; }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
-    }
-    button:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-    button.primary {
-      background: linear-gradient(135deg, #E8CA63, #B89124);
-      color: #0D2B1D;
-      border-color: var(--gold);
-    }
-    button.ghost {
-      background: rgba(255, 255, 255, 0.04);
-      font-size: 12px;
-      min-height: 32px;
-      padding: 4px 9px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c22">
+<title>İspirler Ailesi | Soy Ağacı Portalı</title>
+<meta name="description" content="İspirler Ailesi dijital soy ağacı ve aile arşivi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    .hero-strip {
-      display: flex;
-      justify-content: center;
-      padding: 14px 16px 0;
-    }
-    .visual-card.seal-card {
-      position: relative;
-      width: min(100%, 560px);
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-    }
-    .visual-card.seal-card img {
-      width: auto;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+<style>
+:root {
+  --green:#0c2b20;
+  --green2:#153b2c;
+  --green3:#214b37;
+  --gold:#c5a04f;
+  --gold2:#e5c778;
+  --paper:#f5f0e4;
+  --card:#fffdf7;
+  --ink:#26372d;
+  --muted:#899084;
+  --line:#b99a52;
+  --shadow:0 8px 25px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
 
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 14px;
-      padding: 14px 16px 28px;
-      min-height: calc(100vh - 220px);
+/* ÜST BAŞLIK */
+.site-header{
+  background:var(--green);
+  color:white;
+  border-bottom:2px solid var(--gold);
+  padding:19px 24px;
+}
+.header-inner{
+  max-width:1450px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+.seal{
+  width:68px;
+  height:68px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold2);
+  font-family:Cinzel,serif;
+  font-size:24px;
+  flex-shrink:0;
+  box-shadow:inset 0 0 0 4px #c5a04f22;
+}
+.brand h1{
+  margin:0;
+  font-family:Cinzel,Georgia,serif;
+  font-size:clamp(20px,3vw,31px);
+  color:var(--gold2);
+  letter-spacing:1.5px;
+}
+.brand p{
+  margin:5px 0 0;
+  color:#d4d7ca;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+/* KAPAK */
+.cover-area{
+  background:linear-gradient(180deg,#153b2c,#102c22);
+  padding:28px 15px 32px;
+  text-align:center;
+  border-bottom:1px solid var(--gold);
+}
+.cover-image{
+  display:block;
+  width:min(100%,490px);
+  height:auto;
+  margin:auto;
+  border:1px solid #b9954d;
+  box-shadow:0 12px 35px #0005;
+}
+
+/* ARAÇLAR */
+main{
+  max-width:1500px;
+  margin:auto;
+  padding:25px 18px 55px;
+}
+.intro{
+  max-width:850px;
+  text-align:center;
+  margin:0 auto 22px;
+  color:#657064;
+  font-size:13px;
+  line-height:1.8;
+}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+.search-box{
+  position:relative;
+  flex:1 1 260px;
+  max-width:440px;
+}
+.search-box input{
+  width:100%;
+  padding:13px 15px;
+  background:#fffdf8;
+  border:1px solid #c9b98e;
+  border-radius:8px;
+  outline:none;
+  color:var(--ink);
+}
+.search-box input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #c5a04f22;
+}
+.action{
+  padding:12px 15px;
+  border-radius:8px;
+  border:1px solid var(--gold);
+  background:var(--green);
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.action:hover{
+  background:var(--green3);
+}
+.action.light{
+  background:#fffdf7;
+  color:var(--green);
+  border-color:#c9b98e;
+}
+.action.light:hover{
+  background:#eee5d2;
+}
+
+/* İÇERİK DÜZENİ */
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:17px;
+  align-items:start;
+}
+.tree-panel,.detail-panel{
+  background:var(--card);
+  border:1px solid #dfd4bd;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 18px;
+  background:var(--green);
+  color:white;
+  border-bottom:2px solid var(--gold);
+}
+.panel-head h2{
+  margin:0;
+  font-family:Cinzel,Georgia,serif;
+  font-size:16px;
+  font-weight:600;
+  color:var(--gold2);
+}
+.readonly{
+  font-size:10px;
+  color:#e1d4b3;
+  border:1px solid #c5a04f88;
+  border-radius:20px;
+  padding:6px 9px;
+  white-space:nowrap;
+}
+
+/* MYHERITAGE TARZI AĞAÇ */
+.tree-viewport{
+  width:100%;
+  min-height:420px;
+  overflow:auto;
+  padding:35px 25px 55px;
+  background:
+    radial-gradient(circle at 50% 0%,#f8f4e9,#fffdf7 65%);
+  cursor:grab;
+  touch-action:pan-x pan-y;
+}
+.tree-viewport.dragging{cursor:grabbing}
+.tree-stage{
+  display:inline-block;
+  min-width:100%;
+  transform-origin:top center;
+  transition:transform .15s ease;
+}
+.tree{
+  display:flex;
+  justify-content:center;
+  padding:0;
+  margin:0;
+}
+.tree ul{
+  display:flex;
+  justify-content:center;
+  position:relative;
+  padding:30px 0 0;
+  margin:0;
+}
+.tree li{
+  list-style:none;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:30px 9px 0;
+}
+.tree li::before,
+.tree li::after{
+  content:"";
+  position:absolute;
+  top:0;
+  width:50%;
+  height:30px;
+  border-top:1px solid var(--line);
+}
+.tree li::before{
+  right:50%;
+}
+.tree li::after{
+  left:50%;
+  border-left:1px solid var(--line);
+}
+.tree li:only-child::before,
+.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,
+.tree li:last-child::after{border:0}
+.tree li:last-child::before{
+  border-right:1px solid var(--line);
+  border-radius:0 7px 0 0;
+}
+.tree li:first-child::after{
+  border-radius:7px 0 0 0;
+}
+.tree ul ul::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  height:30px;
+  border-left:1px solid var(--line);
+}
+.tree-card{
+  position:relative;
+  width:190px;
+  min-height:94px;
+  padding:13px 12px;
+  border:1px solid #c8ad68;
+  border-radius:9px;
+  background:#fffdf8;
+  color:var(--ink);
+  box-shadow:0 4px 12px #0000000c;
+  text-align:left;
+  cursor:pointer;
+  transition:.18s;
+}
+.tree-card:hover,.tree-card.selected{
+  border:2px solid var(--gold);
+  background:#fbf4e2;
+  transform:translateY(-2px);
+  box-shadow:0 7px 17px #98752c20;
+}
+.tree-card.root-card{
+  background:var(--green);
+  color:white;
+  border:2px solid var(--gold);
+  width:220px;
+  text-align:center;
+  box-shadow:0 5px 18px #102c2230;
+}
+.tree-card.main-card{
+  background:#1c4934;
+  color:white;
+  border-color:var(--gold);
+}
+.tree-card.sub-card{
+  background:#f1eadb;
+  border-color:#c5ae79;
+}
+.tree-code{
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#a18443;
+  margin-bottom:7px;
+}
+.root-card .tree-code,.main-card .tree-code{
+  color:var(--gold2);
+}
+.tree-name{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+}
+.tree-dates{
+  display:block;
+  margin-top:6px;
+  font-size:10px;
+  color:#7e8176;
+  line-height:1.5;
+}
+.root-card .tree-dates,.main-card .tree-dates{
+  color:#e1d8c4;
+}
+.tree-status{
+  display:inline-block;
+  margin-top:7px;
+  padding:3px 7px;
+  border-radius:20px;
+  background:#e9e1cf;
+  color:#75613a;
+  font-size:9px;
+}
+.root-card .tree-status,.main-card .tree-status{
+  background:#ffffff19;
+  color:var(--gold2);
+}
+.tree-toggle{
+  position:absolute;
+  bottom:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:23px;
+  height:23px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:var(--green);
+  color:var(--gold2);
+  z-index:3;
+  font-weight:700;
+  line-height:18px;
+  padding:0;
+}
+.tree li.collapsed > ul{display:none}
+.tree li.collapsed > .tree-card .tree-toggle{bottom:-12px}
+.tree li.search-hidden{display:none!important}
+
+/* DETAY PANELİ */
+.detail-panel{position:sticky;top:12px}
+.detail-content{padding:20px}
+.detail-emblem{
+  width:54px;
+  height:54px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--green);
+  border:2px solid var(--gold);
+  color:var(--gold2);
+  font-size:22px;
+}
+.detail-content h3{
+  text-align:center;
+  font-family:Cinzel,Georgia,serif;
+  font-size:16px;
+  color:var(--green);
+  margin:0 0 7px;
+}
+.detail-type{
+  text-align:center;
+  font-size:10px;
+  color:#a18443;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.detail-divider{
+  height:1px;
+  background:#e8dfce;
+  margin:17px 0;
+}
+.detail-row{margin:12px 0}
+.detail-label{
+  display:block;
+  font-size:10px;
+  color:#8c8c7d;
+  margin-bottom:4px;
+}
+.detail-value{
+  font-size:12px;
+  line-height:1.65;
+  color:#354238;
+  overflow-wrap:anywhere;
+}
+.detail-note{
+  margin-top:14px;
+  padding:12px;
+  background:#f3eddf;
+  border-left:3px solid var(--gold);
+  border-radius:5px;
+  font-size:11px;
+  line-height:1.75;
+  color:#686653;
+}
+.detail-empty{
+  text-align:center;
+  padding:24px 8px;
+  font-size:12px;
+  line-height:1.8;
+  color:#85887d;
+}
+.search-message{
+  display:none;
+  text-align:center;
+  padding:22px;
+  color:#888;
+  font-size:12px;
+}
+.info-box{
+  margin-top:18px;
+  padding:14px 16px;
+  background:#f8f2e5;
+  border:1px solid #dfc991;
+  border-radius:8px;
+  color:#69644f;
+  font-size:11px;
+  line-height:1.8;
+}
+.info-box strong{color:#5b4b2b}
+.info-box a{color:#705b2d;font-weight:700}
+.footer{
+  padding:25px 15px;
+  background:var(--green);
+  border-top:2px solid var(--gold);
+  color:#d9d1bd;
+  text-align:center;
+  font-size:11px;
+  line-height:1.9;
+}
+.footer strong{
+  font-family:Cinzel,Georgia,serif;
+  color:var(--gold2);
+  letter-spacing:1.5px;
+}
+
+/* MOBİL */
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}
+  .detail-panel{position:static}
+}
+@media(max-width:600px){
+  .site-header{padding:14px}
+  .seal{width:55px;height:55px;font-size:19px}
+  .brand h1{font-size:20px}
+  .brand p{font-size:11px}
+  .cover-area{padding:18px 12px 22px}
+  .cover-image{width:min(100%,420px)}
+  main{padding:18px 10px 40px}
+  .tree-viewport{padding:25px 12px 40px;min-height:350px}
+  .tree-card{width:165px;min-height:88px}
+  .tree-card.root-card{width:190px}
+  .tree li{padding-left:6px;padding-right:6px}
+  .panel-head{padding:13px}
+  .panel-head h2{font-size:14px}
+  .readonly{font-size:9px}
+  .action{padding:11px 10px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="seal">❖</div>
+    <div class="brand">
+      <h1>İSPİRLER AİLESİ</h1>
+      <p>Soy Ağacı Portalı</p>
+    </div>
+  </div>
+</header>
+
+<section class="cover-area">
+  <img
+    class="cover-image"
+    src="ispirler-kapak.jpg"
+    alt="İspirler Ailesi hayat ağacı ve aile mührü"
+    onerror="this.style.display='none';document.getElementById('coverError').style.display='block';"
+  >
+  <div id="coverError" style="display:none;color:#e5c778;padding:25px;font-size:13px">
+    Kapak görseli bulunamadı. ispirler-kapak.jpg dosyasını index.html ile aynı klasöre yükleyin.
+  </div>
+</section>
+
+<main>
+  <p class="intro">
+    Aile büyüklerimizin hatıralarını, soy bağlarımızı ve farklı coğrafyalara
+    yayılan aile kollarımızı gelecek kuşaklara aktarmak için hazırlanan dijital aile arşivi.
+    Bilgiler, doğrulanma durumlarına göre değerlendirilir.
+  </p>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="İsim veya yerleşim ara...">
+    </div>
+    <button class="action" id="zoomIn">＋ Yakınlaştır</button>
+    <button class="action" id="zoomOut">－ Uzaklaştır</button>
+    <button class="action light" id="zoomReset">Görünümü sıfırla</button>
+    <button class="action light" id="jsonDownload">JSON İndir</button>
+  </div>
+
+  <div class="workspace">
+    <section class="tree-panel">
+      <div class="panel-head">
+        <h2>Aile Soy Ağacımız</h2>
+        <span class="readonly">Ziyaretçi görünümü · Salt okunur</span>
+      </div>
+
+      <div class="tree-viewport" id="treeViewport">
+        <div class="tree-stage" id="treeStage">
+          <div class="tree" id="treeRoot"></div>
+        </div>
+      </div>
+      <div class="search-message" id="noResults">Aradığınız kayıt bulunamadı.</div>
+    </section>
+
+    <aside class="detail-panel">
+      <div class="panel-head"><h2>Kişi / Kol Bilgileri</h2></div>
+      <div class="detail-content" id="detailContent">
+        <div class="detail-empty">
+          <div class="detail-emblem">❖</div>
+          <strong>Bir kayıt seçin</strong>
+          <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="info-box">
+    <strong>Arşiv ve bilgi güvenliği</strong><br>
+    Bu sayfa ziyaretçiler için salt okunur olarak hazırlanmıştır.
+    Aile kollarının ve alt dalların sınıflandırması yalnızca yetkili aile yöneticileri
+    tarafından değiştirilmelidir. Bilgi ekleme veya düzeltme önerilerinizi
+    <a href="mailto:ispirlerailesi@gmail.com?subject=Soy%20A%C4%9Fac%C4%B1%20Bilgi%20%C3%96nerisi">ispirlerailesi@gmail.com</a>
+    adresine iletebilirsiniz.
+  </div>
+</main>
+
+<footer class="footer">
+  <strong>İSPİRLER AİLESİ</strong><br>
+  Geniş ve Köklü İspirler Ailemiz<br>
+  Aile tarihimizin korunması ve gelecek kuşaklara aktarılması için.
+</footer>
+
+<script>
+const familyData = [
+  {
+    id:"kok",
+    code:"ISP-001",
+    name:"İspirler Ailesi",
+    type:"Aile arşivi",
+    note:"Geniş ve Köklü İspirler Ailemiz.",
+    children:[
+      {
+        id:"cukurova",
+        code:"C-001",
+        name:"Çukurova Kolu",
+        type:"Ana aile kolu",
+        note:"Kadirli, Andırın ve Göksun çevresindeki aile kolları.",
+        children:[
+          {
+            id:"kadirli",
+            code:"C-KAD-001",
+            name:"Kadirli Kolu",
+            type:"Alt kol",
+            children:[
+              {
+                id:"kosepinari",
+                code:"K-KSP-001",
+                name:"Kösepınarı Kolu",
+                type:"Yerleşim kolu",
+                note:"Kösepınarı ve Fındıcak çevresindeki aile kayıtları.",
+                children:[
+                  {
+                    id:"ali-kahya",
+                    code:"K-KSP-002",
+                    name:"Ali Kahya",
+                    type:"Aile büyüğü",
+                    location:"Kösepınarı",
+                    spouse:"Medine",
+                    note:"Kösepınarı'nda yaşamış ve burada vefat etmiştir. Yaklaşık 12 yıl askerlik yaptığına ilişkin aile anlatısı bulunmakla birlikte bu süre henüz kesin olarak doğrulanmamıştır.",
+                    children:[
+                      {
+                        id:"ispir-aga",
+                        code:"K-KSP-003",
+                        name:"İsbir Ahmet İspir (İspir Ağa)",
+                        type:"Aile büyüğü",
+                        birth:"01.07.1881",
+                        death:"01.02.1946",
+                        location:"Kars (Kadirli)",
+                        father:"Ali Kahya",
+                        mother:"Ayşe",
+                        spouse:"Hürü (01.07.1899 – 09.06.1954)",
+                        note:"Aile kayıtlarında İspir Ağa olarak anılır. Doğum yeri eski kayıtlarda Kars olarak geçmektedir; tarihî Kadirli kaydıyla birlikte değerlendirilmelidir."
+                      },
+                      {
+                        id:"mustafa-aga",
+                        code:"K-KSP-004",
+                        name:"Mustafa Ağa (Öndaş)",
+                        type:"Aile büyüğü",
+                        birth:"01.08.1884",
+                        death:"20.06.1928",
+                        father:"Ali Kahya",
+                        spouse:"Emiş Öndeş née Kocaboğa (01.08.1896 – 10.12.1991)",
+                        note:"Öndaş aile koluyla bağlantılı aile büyüğüdür."
+                      },
+                      {
+                        id:"hasan",
+                        code:"K-KSP-005",
+                        name:"Koca Hasan İspir",
+                        type:"Aile büyüğü",
+                        father:"Ali Kahya",
+                        note:"Ali Kahya'nın oğullarından biridir."
+                      },
+                      {
+                        id:"mehmet",
+                        code:"K-KSP-006",
+                        name:"Koca Mehmet İspir",
+                        type:"Aile büyüğü",
+                        father:"Ali Kahya",
+                        note:"Ali Kahya'nın oğullarından biridir."
+                      },
+                      {
+                        id:"haci-musa",
+                        code:"K-KSP-007",
+                        name:"Hacı Musa İspir",
+                        type:"Aile büyüğü",
+                        father:"Ali Kahya",
+                        note:"Toroslar ve Çukurova çevresindeki tarihî aile anlatılarında adı geçen aile büyüğüdür."
+                      }
+                    ]
+                  },
+                  {
+                    id:"yirik-ibrahim",
+                    code:"K-KSP-008",
+                    name:"Yirik İbrahim Ağa",
+                    type:"Aile büyüğü",
+                    father:"Yirik Ahmet Kahya (?)",
+                    note:"Ali Kahya ile aynı Kösepınarı aile ağacında değerlendirilmektedir. Baba bağlantısına ilişkin bilgi henüz kesinleştirilmemiştir."
+                  }
+                ]
+              },
+              {
+                id:"kesikkeli",
+                code:"K-KSK-001",
+                name:"Kesikkeli Kolu",
+                type:"Yerleşim kolu",
+                note:"Kesikkeli çevresindeki aile kayıtları. Yeni bilgiler doğrulandıkça eklenecektir."
+              }
+            ]
+          },
+          {
+            id:"andirin",
+            code:"C-AND-001",
+            name:"Andırın Kolu",
+            type:"Alt kol",
+            children:[
+              {
+                id:"boztoprakli",
+                code:"C-AND-BZT-001",
+                name:"Boztopraklı Kolu",
+                type:"Yerleşim kolu",
+                children:[
+                  {
+                    id:"huseyin",
+                    code:"C-AND-BZT-002",
+                    name:"Hüseyin İspir",
+                    type:"Aile büyüğü",
+                    birth:"05.01.1930",
+                    death:"13.11.2022",
+                    father:"Mehmet İspir",
+                    mother:"Ümmü İspir",
+                    note:"Mehmet İspir ve Ümmü İspir'in oğludur. Oğlu Halil İspir'dir.",
+                    children:[
+                      {
+                        id:"halil",
+                        code:"C-AND-BZT-003",
+                        name:"Halil İspir",
+                        type:"Aile ferdi",
+                        father:"Hüseyin İspir"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id:"goksun",
+            code:"C-GOK-001",
+            name:"Göksun Kolu",
+            type:"Alt kol",
+            children:[
+              {
+                id:"etbas",
+                code:"C-GOK-002",
+                name:"Etbaş Mehmet İspir",
+                type:"Aile büyüğü",
+                location:"Göksun",
+                note:"Göksun kolunun bilinen aile büyüklerinden biridir. Soy bağlantıları araştırma ve belge çalışmalarıyla genişletilecektir."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id:"harput",
+        code:"H-001",
+        name:"Harput Kolu",
+        type:"Ana aile kolu",
+        note:"Elazığ ve tarihî Harput çevresindeki aile kayıtları. Diğer kollarla bağlantılar belgeyle doğrulanmadan kurulmaz.",
+        children:[
+          {
+            id:"elazig",
+            code:"H-ELZ-001",
+            name:"Elazığ Kolu",
+            type:"Yerleşim kolu"
+          }
+        ]
+      },
+      {
+        id:"kilis",
+        code:"K-001",
+        name:"Kilis Aile Arşivi",
+        type:"Ayrı bölgesel kayıt",
+        note:"Barak bölgesi ve Polateli çevresindeki aile kayıtlarıdır. Çukurova ve Harput ana kollarıyla soy bağlantısı henüz kesinleştirilmemiştir.",
+        children:[
+          {
+            id:"barak",
+            code:"K-BRK-001",
+            name:"Barak Bölgesi",
+            type:"Bölgesel kayıt",
+            note:"Gaziantep ve Kilis Barak Ovası çevresindeki aile kayıtları."
+          },
+          {
+            id:"polateli",
+            code:"K-PLT-001",
+            name:"Polateli",
+            type:"Bölgesel kayıt",
+            note:"Kilis Polateli çevresindeki aile kayıtları."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const root=document.getElementById("treeRoot");
+const detail=document.getElementById("detailContent");
+const search=document.getElementById("searchInput");
+const stage=document.getElementById("treeStage");
+const viewport=document.getElementById("treeViewport");
+const noResults=document.getElementById("noResults");
+
+let scale=1;
+let selectedId=null;
+
+function findNode(id,nodes=familyData){
+  for(const node of nodes){
+    if(node.id===id)return node;
+    if(node.children){
+      const found=findNode(id,node.children);
+      if(found)return found;
     }
-    @media (max-width: 920px) {
-      .layout { grid-template-columns: 1fr; }
+  }
+  return null;
+}
+
+function createCard(node,depth){
+  const li=document.createElement("li");
+  li.dataset.id=node.id;
+
+  const card=document.createElement("div");
+  card.className="tree-card";
+  if(depth===0)card.classList.add("root-card");
+  else if(depth===1)card.classList.add("main-card");
+  else if(depth===2)card.classList.add("sub-card");
+  if(selectedId===node.id)card.classList.add("selected");
+
+  const code=document.createElement("span");
+  code.className="tree-code";
+  code.textContent=node.code||"AİLE KAYDI";
+
+  const name=document.createElement("span");
+  name.className="tree-name";
+  name.textContent=node.name;
+
+  const dates=document.createElement("span");
+  dates.className="tree-dates";
+  dates.textContent=[
+    node.birth||"",
+    node.death||""
+  ].filter(Boolean).join(" – ");
+
+  card.append(code,name);
+  if(dates.textContent)card.append(dates);
+
+  const status=document.createElement("span");
+  status.className="tree-status";
+  status.textContent=node.type||"Kayıt";
+  card.append(status);
+
+  card.addEventListener("click",()=>{
+    selectedId=node.id;
+    document.querySelectorAll(".tree-card").forEach(el=>el.classList.remove("selected"));
+    card.classList.add("selected");
+    showDetails(node);
+  });
+
+  li.append(card);
+
+  if(node.children&&node.children.length){
+    const toggle=document.createElement("button");
+    toggle.className="tree-toggle";
+    toggle.type="button";
+    toggle.textContent="−";
+    toggle.setAttribute("aria-label","Alt dalları aç veya kapat");
+    toggle.addEventListener("click",event=>{
+      event.stopPropagation();
+      li.classList.toggle("collapsed");
+      toggle.textContent=li.classList.contains("collapsed")?"+":"−";
+    });
+    card.append(toggle);
+
+    const ul=document.createElement("ul");
+    node.children.forEach(child=>ul.append(createCard(child,depth+1)));
+    li.append(ul);
+  }
+  return li;
+}
+
+function renderTree(){
+  root.innerHTML="";
+  const ul=document.createElement("ul");
+  familyData.forEach(node=>ul.append(createCard(node,0)));
+  root.append(ul);
+  applySearch();
+}
+
+function detailRow(label,value){
+  if(!value)return;
+  const row=document.createElement("div");
+  row.className="detail-row";
+  const title=document.createElement("span");
+  title.className="detail-label";
+  title.textContent=label;
+  const content=document.createElement("div");
+  content.className="detail-value";
+  content.textContent=value;
+  row.append(title,content);
+  detail.append(row);
+}
+
+function showDetails(node){
+  detail.innerHTML="";
+  const emblem=document.createElement("div");
+  emblem.className="detail-emblem";
+  emblem.textContent="❖";
+
+  const heading=document.createElement("h3");
+  heading.textContent=node.name;
+
+  const type=document.createElement("div");
+  type.className="detail-type";
+  type.textContent=node.type||"Aile kaydı";
+
+  const divider=document.createElement("div");
+  divider.className="detail-divider";
+
+  detail.append(emblem,heading,type,divider);
+  detailRow("Kayıt kodu",node.code);
+  detailRow("Doğum tarihi",node.birth);
+  detailRow("Vefat tarihi",node.death);
+  detailRow("Baba",node.father);
+  detailRow("Anne",node.mother);
+  detailRow("Eşi",node.spouse);
+  detailRow("Yerleşim",node.location);
+
+  if(node.note){
+    const note=document.createElement("div");
+    note.className="detail-note";
+    note.textContent=node.note;
+    detail.append(note);
+  }
+  if(node.children&&node.children.length){
+    detailRow("Alt kayıt sayısı",String(node.children.length));
+  }
+}
+
+function searchTree(){
+  const q=search.value.trim().toLocaleLowerCase("tr");
+  const all=[...root.querySelectorAll("li")];
+  let matches=0;
+
+  all.forEach(li=>{
+    li.classList.remove("search-hidden");
+    if(!q)return;
+    const n=findNode(li.dataset.id);
+    const text=[
+      n.name,n.code,n.type,n.note,n.location,
+      n.father,n.mother,n.spouse
+    ].join(" ").toLocaleLowerCase("tr");
+    if(text.includes(q)){
+      matches++;
+      let parent=li.parentElement.closest("li");
+      while(parent){
+        parent.classList.remove("search-hidden","collapsed");
+        const btn=parent.querySelector(":scope > .tree-card .tree-toggle");
+        if(btn)btn.textContent="−";
+        parent=parent.parentElement.closest("li");
+      }
+    }else{
+      li.classList.add("search-hidden");
     }
-    .canvas-wrap {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .canvas-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13, 43, 29, 0.55);
-    }
-    .canvas {
-      padding: 20px;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1;
-    }
-    .tree-stage {
-      transform-origin: top center;
-      width: fit-content;
-      min-width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-    .tree ul {
-      padding-top: 22px;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      margin: 0;
-      padding-left: 0;
-    }
-    .tree li {
-      float: left;
-      text-align: center;
-      list-style-type: none;
-      position: relative;
-      padding: 22px 8px 0 8px;
-    }
-    .tree li::before, .tree li::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 50%;
-      border-top: 2px solid var(--line);
-      width: 50%;
-      height: 22px;
-    }
-    .tree li::after {
-      right: auto;
-      left: 50%;
-      border-left: 2px solid var(--line);
-    }
-    .tree li:only-child::after, .tree li:only-child::before { display: none; }
-    .tree li:only-child { padding-top: 0; }
-    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
-    .tree li:last-child::before {
-      border-right: 2px solid var(--line);
-      border-radius: 0 12px 0 0;
-    }
-    .tree li:first-child::after { border-radius: 12px 0 0 0; }
-    .tree ul ul::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      border-left: 2px solid var(--line);
-      width: 0;
-      height: 22px;
-    }
-    .node-wrap {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    button.node {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 176px;
-      padding: 12px 13px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      text-align: left;
-      min-height: unset;
-    }
-    @media (max-width: 600px) {
-      button.node { width: 148px; padding: 10px 11px; }
-      .name { font-size: 14px; }
-    }
-    button.node[aria-pressed="true"] {
-      border-color: var(--line-strong);
-      box-shadow: 0 0 0 2px rgba(226, 195, 90, 0.28);
-    }
-    button.node.match {
-      border-color: var(--accent);
-      background: #244B39;
-    }
-    .code {
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 700;
-      letter-spacing: 0.06em;
+  });
+  noResults.style.display=q&&matches===0?"block":"none";
+}
+
+function applyZoom(){
+  stage.style.transform=`scale(${scale})`;
+}
+
+document.getElementById("zoomIn").addEventListener("click",()=>{
+  scale=Math.min(1.6,scale+.1);
+  applyZoom();
+});
+document.getElementById("zoomOut").addEventListener("click",()=>{
+  scale=Math.max(.5,scale-.1);
+  applyZoom();
+});
+document.getElementById("zoomReset").addEventListener("click",()=>{
+  scale=1;
+  applyZoom();
+  search.value="";
+  selectedId=null;
+  renderTree();
+  detail.innerHTML=`
+    <div class="detail-empty">
+      <div class="detail-emblem">❖</div>
+      <strong>Bir kayıt seçin</strong>
+      <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
+    </div>`;
+  viewport.scrollTo({left:0,top:0,behavior:"smooth"});
+});
+search.addEventListener("input",searchTree);
+
+document.getElementById("jsonDownload").addEventListener("click",()=>{
+  const data=JSON.stringify(familyData,null,2);
+  const blob=new Blob([data],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="ispirler-ailesi-soy-agaci.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+renderTree();
+</script>
+</body>
+</html>
