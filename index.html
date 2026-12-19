@@ -1033,13 +1033,13 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
   const spouseSecondaryIds = new Set();
   const pendingByPerson = new Map(), pendingBySuggestion = new Map();
   pendingSuggestions.forEach(item=>{
-    if(item.related_person_id){const list=pendingByPerson.get(item.related_person_id)||[];list.push(item);pendingByPerson.set(item.related_person_id,list);}
+    const relatedPersonId=item.related_person_id||item.resolved_related_person_id;if(relatedPersonId){const list=pendingByPerson.get(relatedPersonId)||[];list.push(item);pendingByPerson.set(relatedPersonId,list);}
     if(item.related_suggestion_id){const list=pendingBySuggestion.get(item.related_suggestion_id)||[];list.push(item);pendingBySuggestion.set(item.related_suggestion_id,list);}
   });
   function buildPendingNode(item,ancestors=new Set()){
     if(ancestors.has(item.id))return{id:"pending-"+item.id,name:item.suggested_name,type:"Döngüsel öneri",isPendingSuggestion:true};
     const next=new Set(ancestors);next.add(item.id);
-    const node={id:"pending-"+item.id,suggestionId:item.id,branchId:item.branch_id||personById.get(item.related_person_id)?.branch_id||"",code:"ÖNERİ · BEKLİYOR",name:item.suggested_name,type:"Doğrulanmayı bekliyor",relationshipType:item.relationship_type,isPendingSuggestion:true,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),location:item.location_text||"",father:item.father_name||"",mother:item.mother_name||"",spouse:item.spouse_name||"",note:[item.explanation,"Bu kayıt bir aile önerisidir; yönetici onayına kadar doğrulanmış aile kaydı sayılmaz."].filter(Boolean).join(" ")};
+    const node={id:"pending-"+item.id,suggestionId:item.id,branchId:item.branch_id||personById.get(item.related_person_id||item.resolved_related_person_id)?.branch_id||"",code:"ÖNERİ · BEKLİYOR",name:item.suggested_name,type:"Doğrulanmayı bekliyor",relationshipType:item.relationship_type,isPendingSuggestion:true,birth:formatLiveDate(item.birth_date),death:formatLiveDate(item.death_date),location:item.location_text||"",father:item.father_name||"",mother:item.mother_name||"",spouse:item.spouse_name||"",note:[item.explanation,"Bu kayıt bir aile önerisidir; yönetici onayına kadar doğrulanmış aile kaydı sayılmaz."].filter(Boolean).join(" ")};
     const children=(pendingBySuggestion.get(item.id)||[]).filter(x=>x.relationship_type==="child_of").map(x=>buildPendingNode(x,next));
     if(children.length)node.children=children;
     let result=node;
@@ -1140,7 +1140,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       matchingBranchPerson?.notes || ""
     ].filter(Boolean).join(" ");
     const pendingInBranch = pendingSuggestions
-      .filter(item => !item.related_person_id && !item.related_suggestion_id && item.branch_id === branch.id)
+      .filter(item => ((!item.related_person_id&&!item.related_suggestion_id)||item.related_suggestion_status==="rejected") && item.branch_id === branch.id)
       .map(item => ({
         id:"pending-" + item.id, suggestionId:item.id, branchId:item.branch_id, isPendingSuggestion:true, relationshipType:item.relationship_type,
         code:"ÖNERİ · BEKLİYOR",
@@ -1312,7 +1312,7 @@ async function loadLiveFamilyData() {
 
     let pendingSuggestions = [];
     try {
-      pendingSuggestions = await request("public_pending_person_suggestions", "select=id,suggested_name,nickname,birth_date,death_date,location_text,branch_id,father_name,mother_name,spouse_name,related_person_id,related_suggestion_id,relationship_type,relationship_degree,explanation,created_at&order=created_at.asc");
+      pendingSuggestions = await request("public_pending_person_suggestions", "select=id,suggested_name,nickname,birth_date,death_date,location_text,branch_id,father_name,mother_name,spouse_name,related_person_id,related_suggestion_id,relationship_type,relationship_degree,explanation,created_at,resolved_related_person_id,related_suggestion_status&order=created_at.asc");
     } catch (pendingError) {
       console.warn("Bekleyen öneriler yüklenemedi:", pendingError);
     }
