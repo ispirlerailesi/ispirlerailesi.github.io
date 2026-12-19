@@ -80,6 +80,26 @@ button {cursor:pointer}
   letter-spacing:1.5px;
 }
 
+/* ANA MENÜ */
+.site-header{position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header-inner{flex-wrap:wrap}
+.portal-nav{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.portal-nav a{display:inline-block;padding:9px 10px;border-radius:6px;text-decoration:none;color:#eee7d7;font-size:11px;font-weight:600;white-space:nowrap;transition:.2s}
+.portal-nav a:hover,.portal-nav a.active{background:#ffffff16;color:var(--gold-light)}
+.portal-nav .tree-link{border:1px solid var(--gold);color:var(--gold-light)}
+@media(max-width:900px){
+  .header-inner{gap:10px}
+  .portal-nav{width:100%;margin:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+  .portal-nav a{flex:0 0 auto}
+}
+@media(max-width:600px){
+  .header-inner{padding:10px 13px}
+  .brand-emblem{width:48px;height:48px;flex-basis:48px}
+  .brand h1{font-size:17px;letter-spacing:.6px}
+  .brand p{font-size:9px}
+  .portal-nav a{padding:8px 9px;font-size:10px}
+}
+
 /* KAPAK */
 
 .cover {
@@ -628,6 +648,14 @@ footer strong {
       <h1>İSPİRLER AİLESİ</h1>
       <p>Soy Ağacı Portalı</p>
     </div>
+    <nav class="portal-nav" aria-label="Ana menü">
+      <a href="anasayfa/">Anasayfa</a>
+      <a href="aile-tarihcemiz/">Aile Tarihçemiz</a>
+      <a href="aile-hafizamiz/">Aile Hafızamız</a>
+      <a href="yasadigimiz-cografya/">Coğrafyamız</a>
+      <a class="tree-link active" href="./" aria-current="page">Soy Ağacımız</a>
+      <a href="katkida-bulunun/">Katkıda Bulunun</a>
+    </nav>
   </div>
 </header>
 
