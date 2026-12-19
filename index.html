@@ -57,16 +57,11 @@ button {cursor:pointer}
 }
 
 .brand-emblem {
-  width:58px;
-  height:58px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--gold-light);
-  font-family:Cinzel,serif;
-  font-size:24px;
-  flex-shrink:0;
+  display:block;
+  width:66px;
+  height:66px;
+  object-fit:contain;
+  flex:0 0 66px;
 }
 
 .brand h1 {
@@ -592,7 +587,7 @@ footer strong {
 
 @media(max-width:600px) {
   .header-inner {padding:13px}
-  .brand-emblem {width:48px;height:48px;font-size:19px}
+  .brand-emblem {width:54px;height:54px;flex-basis:54px}
   .brand h1 {font-size:20px}
   .brand p {font-size:10px}
   .cover img {max-height:none;width:100%}
@@ -628,7 +623,7 @@ footer strong {
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-emblem">❖</div>
+    <img class="brand-emblem" src="6B8E3917-F125-4487-B75E-91A7D7BF4166.png" alt="İspirler Ailesi logosu">
     <div class="brand">
       <h1>İSPİRLER AİLESİ</h1>
       <p>Soy Ağacı Portalı</p>
