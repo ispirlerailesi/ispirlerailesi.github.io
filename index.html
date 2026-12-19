@@ -6,108 +6,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c22">
 <title>İspirler Ailesi | Soy Ağacı Portalı</title>
-<meta name="description" content="İspirler Ailesi dijital soy ağacı ve aile arşivi.">
+<meta name="description" content="İspirler Ailesi'nin soy ağacı, aile kolları ve tarihî aile arşivi.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --green:#0c2b20;
-  --green2:#153b2c;
-  --green3:#214b37;
-  --gold:#c5a04f;
-  --gold2:#e5c778;
-  --paper:#f5f0e4;
-  --card:#fffdf7;
-  --ink:#26372d;
-  --muted:#899084;
-  --line:#b99a52;
-  --shadow:0 8px 25px rgba(0,0,0,.12);
+  --green:#102c22;
+  --green2:#193d2e;
+  --green3:#28513c;
+  --gold:#c5a15b;
+  --gold-light:#e5cb8e;
+  --paper:#f3efe5;
+  --card:#fffdf8;
+  --ink:#29382f;
+  --muted:#858a7e;
+  --line:#c4a766;
+  --shadow:0 8px 25px rgba(0,0,0,.11);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
   margin:0;
   background:var(--paper);
   color:var(--ink);
   font-family:Inter,Arial,sans-serif;
 }
-button,input{font:inherit}
-button{cursor:pointer}
+
+button,input { font:inherit; }
+button { cursor:pointer; }
 
 /* ÜST BAŞLIK */
-.site-header{
+
+.site-header {
   background:var(--green);
   color:white;
   border-bottom:2px solid var(--gold);
-  padding:19px 24px;
 }
-.header-inner{
+
+.header-inner {
   max-width:1450px;
   margin:auto;
+  padding:17px 25px;
   display:flex;
   align-items:center;
   gap:17px;
 }
-.seal{
-  width:68px;
-  height:68px;
+
+.brand-emblem {
+  width:58px;
+  height:58px;
   border:2px solid var(--gold);
   border-radius:50%;
   display:grid;
   place-items:center;
-  color:var(--gold2);
+  color:var(--gold-light);
   font-family:Cinzel,serif;
   font-size:24px;
   flex-shrink:0;
-  box-shadow:inset 0 0 0 4px #c5a04f22;
 }
-.brand h1{
+
+.brand h1 {
   margin:0;
+  color:var(--gold-light);
   font-family:Cinzel,Georgia,serif;
-  font-size:clamp(20px,3vw,31px);
-  color:var(--gold2);
+  font-size:clamp(21px,3vw,31px);
+  font-weight:600;
   letter-spacing:1.5px;
 }
-.brand p{
+
+.brand p {
   margin:5px 0 0;
-  color:#d4d7ca;
-  font-size:13px;
-  letter-spacing:1px;
+  color:#e0d8c7;
+  font-size:12px;
+  letter-spacing:1.5px;
 }
 
-/* KAPAK */
-.cover-area{
-  background:linear-gradient(180deg,#153b2c,#102c22);
-  padding:28px 15px 32px;
+/* KAPAK GÖRSELİ */
+
+.cover {
+  width:100%;
+  background:var(--green);
+  padding:0;
+  overflow:hidden;
+  border-bottom:3px solid var(--gold);
   text-align:center;
-  border-bottom:1px solid var(--gold);
-}
-.cover-image{
-  display:block;
-  width:min(100%,490px);
-  height:auto;
-  margin:auto;
-  border:1px solid #b9954d;
-  box-shadow:0 12px 35px #0005;
 }
 
-/* ARAÇLAR */
-main{
-  max-width:1500px;
+.cover img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:560px;
+  object-fit:contain;
+  margin:auto;
+}
+
+.cover-error {
+  display:none;
+  color:var(--gold-light);
+  padding:25px;
+  font-size:13px;
+}
+
+/* ANA ALAN */
+
+main {
+  max-width:1550px;
   margin:auto;
   padding:25px 18px 55px;
 }
-.intro{
+
+.intro {
   max-width:850px;
+  margin:0 auto 24px;
   text-align:center;
-  margin:0 auto 22px;
-  color:#657064;
+  color:#687166;
   font-size:13px;
   line-height:1.8;
 }
-.toolbar{
+
+/* ARAÇLAR */
+
+.toolbar {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -115,128 +141,147 @@ main{
   gap:9px;
   margin:20px 0;
 }
-.search-box{
-  position:relative;
-  flex:1 1 260px;
-  max-width:440px;
+
+.search-wrap {
+  flex:1 1 250px;
+  max-width:420px;
 }
-.search-box input{
+
+.search-wrap input {
   width:100%;
-  padding:13px 15px;
-  background:#fffdf8;
-  border:1px solid #c9b98e;
+  padding:12px 15px;
+  border:1px solid #cfc3a9;
   border-radius:8px;
+  background:#fffdf8;
   outline:none;
   color:var(--ink);
 }
-.search-box input:focus{
+
+.search-wrap input:focus {
   border-color:var(--gold);
-  box-shadow:0 0 0 3px #c5a04f22;
+  box-shadow:0 0 0 3px #c5a15b25;
 }
-.action{
-  padding:12px 15px;
-  border-radius:8px;
+
+.tool-btn {
+  padding:11px 14px;
   border:1px solid var(--gold);
+  border-radius:8px;
   background:var(--green);
-  color:var(--gold2);
-  font-size:12px;
+  color:var(--gold-light);
+  font-size:11px;
   font-weight:700;
   transition:.2s;
 }
-.action:hover{
+
+.tool-btn:hover {
   background:var(--green3);
 }
-.action.light{
-  background:#fffdf7;
+
+.tool-btn.light {
+  background:#fffdf8;
   color:var(--green);
-  border-color:#c9b98e;
-}
-.action.light:hover{
-  background:#eee5d2;
+  border-color:#cfc3a9;
 }
 
-/* İÇERİK DÜZENİ */
-.workspace{
+.tool-btn.light:hover {
+  background:#eee7d8;
+}
+
+/* SAYFA YERLEŞİMİ */
+
+.workspace {
   display:grid;
   grid-template-columns:minmax(0,1fr) 300px;
   gap:17px;
   align-items:start;
 }
-.tree-panel,.detail-panel{
+
+.tree-panel,
+.detail-panel {
   background:var(--card);
-  border:1px solid #dfd4bd;
-  border-radius:12px;
+  border:1px solid #ded4c0;
+  border-radius:11px;
   box-shadow:var(--shadow);
   overflow:hidden;
 }
-.panel-head{
+
+.panel-heading {
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:10px;
   padding:15px 18px;
   background:var(--green);
-  color:white;
   border-bottom:2px solid var(--gold);
+  color:white;
 }
-.panel-head h2{
+
+.panel-heading h2 {
   margin:0;
+  color:var(--gold-light);
   font-family:Cinzel,Georgia,serif;
-  font-size:16px;
+  font-size:15px;
   font-weight:600;
-  color:var(--gold2);
 }
-.readonly{
-  font-size:10px;
-  color:#e1d4b3;
-  border:1px solid #c5a04f88;
-  border-radius:20px;
+
+.readonly {
   padding:6px 9px;
+  border:1px solid #c5a15b88;
+  border-radius:20px;
+  color:#e6d9bd;
+  font-size:9px;
   white-space:nowrap;
 }
 
-/* MYHERITAGE TARZI AĞAÇ */
-.tree-viewport{
+/* SOY AĞACI */
+
+.tree-viewport {
   width:100%;
-  min-height:420px;
+  min-height:450px;
   overflow:auto;
-  padding:35px 25px 55px;
+  padding:35px 25px 60px;
   background:
-    radial-gradient(circle at 50% 0%,#f8f4e9,#fffdf7 65%);
+    radial-gradient(ellipse at top,#f8f4e9,#fffdf8 75%);
   cursor:grab;
-  touch-action:pan-x pan-y;
+  overscroll-behavior:contain;
 }
-.tree-viewport.dragging{cursor:grabbing}
-.tree-stage{
+
+.tree-viewport.dragging {
+  cursor:grabbing;
+  user-select:none;
+}
+
+.tree-stage {
   display:inline-block;
   min-width:100%;
   transform-origin:top center;
-  transition:transform .15s ease;
 }
-.tree{
+
+.tree {
   display:flex;
   justify-content:center;
-  padding:0;
-  margin:0;
 }
-.tree ul{
+
+.tree ul {
   display:flex;
   justify-content:center;
   position:relative;
-  padding:30px 0 0;
   margin:0;
+  padding:30px 0 0;
 }
-.tree li{
+
+.tree li {
   list-style:none;
   position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  padding:30px 9px 0;
+  padding:30px 8px 0;
 }
+
 .tree li::before,
-.tree li::after{
+.tree li::after {
   content:"";
   position:absolute;
   top:0;
@@ -244,26 +289,35 @@ main{
   height:30px;
   border-top:1px solid var(--line);
 }
-.tree li::before{
-  right:50%;
-}
-.tree li::after{
+
+.tree li::before { right:50%; }
+.tree li::after {
   left:50%;
   border-left:1px solid var(--line);
 }
+
 .tree li:only-child::before,
-.tree li:only-child::after{display:none}
-.tree li:only-child{padding-top:0}
+.tree li:only-child::after {
+  display:none;
+}
+
+.tree li:only-child { padding-top:0; }
+
 .tree li:first-child::before,
-.tree li:last-child::after{border:0}
-.tree li:last-child::before{
+.tree li:last-child::after {
+  border:0;
+}
+
+.tree li:last-child::before {
   border-right:1px solid var(--line);
   border-radius:0 7px 0 0;
 }
-.tree li:first-child::after{
+
+.tree li:first-child::after {
   border-radius:7px 0 0 0;
 }
-.tree ul ul::before{
+
+.tree ul ul::before {
   content:"";
   position:absolute;
   top:0;
@@ -271,71 +325,82 @@ main{
   height:30px;
   border-left:1px solid var(--line);
 }
-.tree-card{
+
+.person-card {
   position:relative;
-  width:190px;
-  min-height:94px;
-  padding:13px 12px;
-  border:1px solid #c8ad68;
+  width:185px;
+  min-height:90px;
+  padding:12px 10px;
+  border:1px solid #c9b477;
   border-radius:9px;
   background:#fffdf8;
   color:var(--ink);
-  box-shadow:0 4px 12px #0000000c;
-  text-align:left;
-  cursor:pointer;
+  box-shadow:0 3px 10px #0000000c;
+  text-align:center;
   transition:.18s;
+  cursor:pointer;
 }
-.tree-card:hover,.tree-card.selected{
+
+.person-card:hover,
+.person-card.selected {
   border:2px solid var(--gold);
-  background:#fbf4e2;
+  background:#faf4e6;
   transform:translateY(-2px);
-  box-shadow:0 7px 17px #98752c20;
+  box-shadow:0 6px 16px #9a793322;
 }
-.tree-card.root-card{
+
+.person-card.root-card {
+  width:220px;
   background:var(--green);
   color:white;
   border:2px solid var(--gold);
-  width:220px;
-  text-align:center;
-  box-shadow:0 5px 18px #102c2230;
 }
-.tree-card.main-card{
+
+.person-card.main-card {
   background:#1c4934;
   color:white;
   border-color:var(--gold);
 }
-.tree-card.sub-card{
+
+.person-card.sub-card {
   background:#f1eadb;
-  border-color:#c5ae79;
 }
-.tree-code{
+
+.person-code {
   display:block;
+  margin-bottom:6px;
+  color:#a18443;
   font-size:9px;
   font-weight:700;
   letter-spacing:1px;
-  color:#a18443;
-  margin-bottom:7px;
 }
-.root-card .tree-code,.main-card .tree-code{
-  color:var(--gold2);
+
+.root-card .person-code,
+.main-card .person-code {
+  color:var(--gold-light);
 }
-.tree-name{
+
+.person-name {
   display:block;
   font-size:12px;
   font-weight:700;
-  line-height:1.45;
-}
-.tree-dates{
-  display:block;
-  margin-top:6px;
-  font-size:10px;
-  color:#7e8176;
   line-height:1.5;
 }
-.root-card .tree-dates,.main-card .tree-dates{
+
+.person-dates {
+  display:block;
+  margin-top:6px;
+  color:#7e8176;
+  font-size:10px;
+  line-height:1.5;
+}
+
+.root-card .person-dates,
+.main-card .person-dates {
   color:#e1d8c4;
 }
-.tree-status{
+
+.person-type {
   display:inline-block;
   margin-top:7px;
   padding:3px 7px;
@@ -344,149 +409,204 @@ main{
   color:#75613a;
   font-size:9px;
 }
-.root-card .tree-status,.main-card .tree-status{
+
+.root-card .person-type,
+.main-card .person-type {
   background:#ffffff19;
-  color:var(--gold2);
+  color:var(--gold-light);
 }
-.tree-toggle{
+
+.tree-toggle {
   position:absolute;
   bottom:-12px;
   left:50%;
-  transform:translateX(-50%);
+  z-index:3;
   width:23px;
   height:23px;
+  transform:translateX(-50%);
   border:1px solid var(--gold);
   border-radius:50%;
   background:var(--green);
-  color:var(--gold2);
-  z-index:3;
+  color:var(--gold-light);
   font-weight:700;
-  line-height:18px;
   padding:0;
+  line-height:20px;
 }
-.tree li.collapsed > ul{display:none}
-.tree li.collapsed > .tree-card .tree-toggle{bottom:-12px}
-.tree li.search-hidden{display:none!important}
+
+.tree li.collapsed > ul {
+  display:none;
+}
+
+.tree li.search-hidden {
+  display:none !important;
+}
 
 /* DETAY PANELİ */
-.detail-panel{position:sticky;top:12px}
-.detail-content{padding:20px}
-.detail-emblem{
-  width:54px;
-  height:54px;
-  margin:0 auto 12px;
+
+.detail-panel {
+  position:sticky;
+  top:12px;
+}
+
+.detail-content {
+  padding:20px;
+}
+
+.detail-emblem {
   display:grid;
   place-items:center;
+  width:55px;
+  height:55px;
+  margin:0 auto 13px;
+  border:2px solid var(--gold);
   border-radius:50%;
   background:var(--green);
-  border:2px solid var(--gold);
-  color:var(--gold2);
-  font-size:22px;
+  color:var(--gold-light);
+  font-size:23px;
 }
-.detail-content h3{
+
+.detail-content h3 {
+  margin:0 0 7px;
   text-align:center;
+  color:var(--green);
   font-family:Cinzel,Georgia,serif;
   font-size:16px;
-  color:var(--green);
-  margin:0 0 7px;
 }
-.detail-type{
+
+.detail-type {
   text-align:center;
+  color:#9b8146;
   font-size:10px;
-  color:#a18443;
-  text-transform:uppercase;
   letter-spacing:1px;
+  text-transform:uppercase;
 }
-.detail-divider{
+
+.detail-divider {
   height:1px;
-  background:#e8dfce;
   margin:17px 0;
+  background:#e8dfce;
 }
-.detail-row{margin:12px 0}
-.detail-label{
+
+.detail-row {
+  margin:12px 0;
+}
+
+.detail-label {
   display:block;
-  font-size:10px;
-  color:#8c8c7d;
   margin-bottom:4px;
+  color:#8c8c7d;
+  font-size:10px;
 }
-.detail-value{
+
+.detail-value {
+  color:#354238;
   font-size:12px;
   line-height:1.65;
-  color:#354238;
   overflow-wrap:anywhere;
 }
-.detail-note{
+
+.detail-note {
   margin-top:14px;
   padding:12px;
-  background:#f3eddf;
   border-left:3px solid var(--gold);
   border-radius:5px;
+  background:#f3eddf;
+  color:#686653;
   font-size:11px;
   line-height:1.75;
-  color:#686653;
 }
-.detail-empty{
-  text-align:center;
+
+.detail-empty {
   padding:24px 8px;
+  text-align:center;
+  color:#85887d;
   font-size:12px;
   line-height:1.8;
-  color:#85887d;
 }
-.search-message{
-  display:none;
-  text-align:center;
-  padding:22px;
-  color:#888;
-  font-size:12px;
-}
-.info-box{
+
+/* BİLGİ ALANI */
+
+.info-box {
   margin-top:18px;
   padding:14px 16px;
-  background:#f8f2e5;
   border:1px solid #dfc991;
   border-radius:8px;
+  background:#f8f2e5;
   color:#69644f;
   font-size:11px;
   line-height:1.8;
 }
-.info-box strong{color:#5b4b2b}
-.info-box a{color:#705b2d;font-weight:700}
-.footer{
-  padding:25px 15px;
-  background:var(--green);
+
+.info-box strong { color:#5b4b2b; }
+.info-box a { color:#705b2d; font-weight:700; }
+
+.no-results {
+  display:none;
+  padding:25px;
+  text-align:center;
+  color:#888;
+  font-size:12px;
+}
+
+/* ALT BİLGİ */
+
+footer {
+  padding:24px 15px;
   border-top:2px solid var(--gold);
+  background:var(--green);
   color:#d9d1bd;
   text-align:center;
   font-size:11px;
   line-height:1.9;
 }
-.footer strong{
+
+footer strong {
+  color:var(--gold-light);
   font-family:Cinzel,Georgia,serif;
-  color:var(--gold2);
   letter-spacing:1.5px;
 }
 
-/* MOBİL */
-@media(max-width:900px){
-  .workspace{grid-template-columns:1fr}
-  .detail-panel{position:static}
+/* MOBİL UYUMLULUK */
+
+@media(max-width:900px) {
+  .workspace {
+    grid-template-columns:1fr;
+  }
+
+  .detail-panel {
+    position:static;
+  }
 }
-@media(max-width:600px){
-  .site-header{padding:14px}
-  .seal{width:55px;height:55px;font-size:19px}
-  .brand h1{font-size:20px}
-  .brand p{font-size:11px}
-  .cover-area{padding:18px 12px 22px}
-  .cover-image{width:min(100%,420px)}
-  main{padding:18px 10px 40px}
-  .tree-viewport{padding:25px 12px 40px;min-height:350px}
-  .tree-card{width:165px;min-height:88px}
-  .tree-card.root-card{width:190px}
-  .tree li{padding-left:6px;padding-right:6px}
-  .panel-head{padding:13px}
-  .panel-head h2{font-size:14px}
-  .readonly{font-size:9px}
-  .action{padding:11px 10px;font-size:10px}
+
+@media(max-width:600px) {
+  .header-inner { padding:13px; }
+  .brand-emblem { width:48px; height:48px; font-size:19px; }
+  .brand h1 { font-size:20px; }
+  .brand p { font-size:10px; }
+
+  .cover img {
+    max-height:none;
+    width:100%;
+  }
+
+  main { padding:17px 10px 40px; }
+
+  .tree-viewport {
+    min-height:350px;
+    padding:25px 12px 40px;
+  }
+
+  .person-card { width:160px; }
+  .person-card.root-card { width:190px; }
+  .tree li { padding-left:5px; padding-right:5px; }
+
+  .panel-heading { padding:13px; }
+  .panel-heading h2 { font-size:13px; }
+
+  .tool-btn {
+    padding:10px;
+    font-size:10px;
+  }
 }
 </style>
 </head>
@@ -495,7 +615,7 @@ main{
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="seal">❖</div>
+    <div class="brand-emblem">❖</div>
     <div class="brand">
       <h1>İSPİRLER AİLESİ</h1>
       <p>Soy Ağacı Portalı</p>
@@ -503,79 +623,98 @@ main{
   </div>
 </header>
 
-<section class="cover-area">
+<!-- KAPAK GÖRSELİ: DOSYA ADI AYNEN KORUNMALIDIR -->
+<section class="cover">
   <img
-    class="cover-image"
-    src="ispirler-kapak.jpg"
-    alt="İspirler Ailesi hayat ağacı ve aile mührü"
+    src="C6F64D0B-6096-4E38-9748-C2ED64401AB9.jpeg"
+    alt="İspirler Ailesi kapak görseli"
     onerror="this.style.display='none';document.getElementById('coverError').style.display='block';"
   >
-  <div id="coverError" style="display:none;color:#e5c778;padding:25px;font-size:13px">
-    Kapak görseli bulunamadı. ispirler-kapak.jpg dosyasını index.html ile aynı klasöre yükleyin.
+  <div class="cover-error" id="coverError">
+    Kapak görseli bulunamadı. JPEG dosyasının index.html ile aynı klasörde olduğundan emin olun.
   </div>
 </section>
 
 <main>
-  <p class="intro">
-    Aile büyüklerimizin hatıralarını, soy bağlarımızı ve farklı coğrafyalara
-    yayılan aile kollarımızı gelecek kuşaklara aktarmak için hazırlanan dijital aile arşivi.
-    Bilgiler, doğrulanma durumlarına göre değerlendirilir.
-  </p>
 
-  <div class="toolbar">
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="İsim veya yerleşim ara...">
+<p class="intro">
+  Aile büyüklerimizin hatıralarını, soy bağlarımızı ve farklı coğrafyalara
+  yayılan aile kollarımızı gelecek kuşaklara aktarmak için hazırlanan dijital aile arşivi.
+  Bilgiler, doğrulanma durumlarına göre değerlendirilir.
+</p>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <input id="searchInput" type="search" placeholder="İsim, soyadı veya yerleşim ara..." aria-label="Soy ağacında ara">
+  </div>
+
+  <button class="tool-btn" id="zoomIn">＋ Yakınlaştır</button>
+  <button class="tool-btn" id="zoomOut">－ Uzaklaştır</button>
+  <button class="tool-btn light" id="zoomReset">Görünümü sıfırla</button>
+  <button class="tool-btn light" id="expandAll">Tümünü aç</button>
+  <button class="tool-btn light" id="collapseAll">Tümünü kapat</button>
+  <button class="tool-btn light" id="jsonDownload">JSON indir</button>
+</div>
+
+<div class="workspace">
+
+<section class="tree-panel">
+  <div class="panel-heading">
+    <h2>Aile Soy Ağacımız</h2>
+    <span class="readonly">Ziyaretçi görünümü · Salt okunur</span>
+  </div>
+
+  <div class="tree-viewport" id="treeViewport">
+    <div class="tree-stage" id="treeStage">
+      <div class="tree" id="treeRoot"></div>
     </div>
-    <button class="action" id="zoomIn">＋ Yakınlaştır</button>
-    <button class="action" id="zoomOut">－ Uzaklaştır</button>
-    <button class="action light" id="zoomReset">Görünümü sıfırla</button>
-    <button class="action light" id="jsonDownload">JSON İndir</button>
   </div>
 
-  <div class="workspace">
-    <section class="tree-panel">
-      <div class="panel-head">
-        <h2>Aile Soy Ağacımız</h2>
-        <span class="readonly">Ziyaretçi görünümü · Salt okunur</span>
-      </div>
+  <div class="no-results" id="noResults">
+    Aradığınız kayıt bulunamadı.
+  </div>
+</section>
 
-      <div class="tree-viewport" id="treeViewport">
-        <div class="tree-stage" id="treeStage">
-          <div class="tree" id="treeRoot"></div>
-        </div>
-      </div>
-      <div class="search-message" id="noResults">Aradığınız kayıt bulunamadı.</div>
-    </section>
-
-    <aside class="detail-panel">
-      <div class="panel-head"><h2>Kişi / Kol Bilgileri</h2></div>
-      <div class="detail-content" id="detailContent">
-        <div class="detail-empty">
-          <div class="detail-emblem">❖</div>
-          <strong>Bir kayıt seçin</strong>
-          <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
-        </div>
-      </div>
-    </aside>
+<aside class="detail-panel">
+  <div class="panel-heading">
+    <h2>Kişi / Kol Bilgileri</h2>
   </div>
 
-  <div class="info-box">
-    <strong>Arşiv ve bilgi güvenliği</strong><br>
-    Bu sayfa ziyaretçiler için salt okunur olarak hazırlanmıştır.
-    Aile kollarının ve alt dalların sınıflandırması yalnızca yetkili aile yöneticileri
-    tarafından değiştirilmelidir. Bilgi ekleme veya düzeltme önerilerinizi
-    <a href="mailto:ispirlerailesi@gmail.com?subject=Soy%20A%C4%9Fac%C4%B1%20Bilgi%20%C3%96nerisi">ispirlerailesi@gmail.com</a>
-    adresine iletebilirsiniz.
+  <div class="detail-content" id="detailContent">
+    <div class="detail-empty">
+      <div class="detail-emblem">❖</div>
+      <strong>Bir kayıt seçin</strong>
+      <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
+    </div>
   </div>
+</aside>
+
+</div>
+
+<div class="info-box">
+  <strong>Arşiv ve bilgi güvenliği</strong><br>
+  Bu sayfa ziyaretçiler için salt okunur olarak hazırlanmıştır.
+  Aile kollarının ve alt dalların sınıflandırması yalnızca yetkili aile yöneticileri
+  tarafından değiştirilmelidir. Bilgi ekleme veya düzeltme önerilerinizi
+  <a href="mailto:ispirlerailesi@gmail.com?subject=Soy%20A%C4%9Fac%C4%B1%20Bilgi%20%C3%96nerisi">ispirlerailesi@gmail.com</a>
+  adresine iletebilirsiniz.
+</div>
+
 </main>
 
-<footer class="footer">
+<footer>
   <strong>İSPİRLER AİLESİ</strong><br>
   Geniş ve Köklü İspirler Ailemiz<br>
   Aile tarihimizin korunması ve gelecek kuşaklara aktarılması için.
 </footer>
 
 <script>
+/*
+  AİLE VERİLERİ
+  Yeni kişi ve kollar bu veri yapısına eklenebilir.
+  Bu sürüm ziyaretçiler için salt okunurdur.
+*/
+
 const familyData = [
   {
     id:"kok",
@@ -778,217 +917,325 @@ const familyData = [
   }
 ];
 
-const root=document.getElementById("treeRoot");
-const detail=document.getElementById("detailContent");
-const search=document.getElementById("searchInput");
-const stage=document.getElementById("treeStage");
-const viewport=document.getElementById("treeViewport");
-const noResults=document.getElementById("noResults");
+const treeRoot = document.getElementById("treeRoot");
+const detailContent = document.getElementById("detailContent");
+const searchInput = document.getElementById("searchInput");
+const treeStage = document.getElementById("treeStage");
+const treeViewport = document.getElementById("treeViewport");
+const noResults = document.getElementById("noResults");
 
-let scale=1;
-let selectedId=null;
+let zoom = 1;
+let selectedId = null;
 
-function findNode(id,nodes=familyData){
-  for(const node of nodes){
-    if(node.id===id)return node;
-    if(node.children){
-      const found=findNode(id,node.children);
-      if(found)return found;
+function findNode(id,nodes=familyData) {
+  for (const node of nodes) {
+    if (node.id === id) return node;
+    if (node.children) {
+      const found = findNode(id,node.children);
+      if (found) return found;
     }
   }
   return null;
 }
 
-function createCard(node,depth){
-  const li=document.createElement("li");
-  li.dataset.id=node.id;
+function createCard(node,depth) {
+  const li = document.createElement("li");
+  li.dataset.id = node.id;
 
-  const card=document.createElement("div");
-  card.className="tree-card";
-  if(depth===0)card.classList.add("root-card");
-  else if(depth===1)card.classList.add("main-card");
-  else if(depth===2)card.classList.add("sub-card");
-  if(selectedId===node.id)card.classList.add("selected");
+  const card = document.createElement("div");
+  card.className = "person-card";
 
-  const code=document.createElement("span");
-  code.className="tree-code";
-  code.textContent=node.code||"AİLE KAYDI";
+  if (depth === 0) card.classList.add("root-card");
+  else if (depth === 1) card.classList.add("main-card");
+  else if (depth === 2) card.classList.add("sub-card");
 
-  const name=document.createElement("span");
-  name.className="tree-name";
-  name.textContent=node.name;
+  if (selectedId === node.id) card.classList.add("selected");
 
-  const dates=document.createElement("span");
-  dates.className="tree-dates";
-  dates.textContent=[
-    node.birth||"",
-    node.death||""
-  ].filter(Boolean).join(" – ");
+  const code = document.createElement("span");
+  code.className = "person-code";
+  code.textContent = node.code || "AİLE KAYDI";
+
+  const name = document.createElement("span");
+  name.className = "person-name";
+  name.textContent = node.name;
+
+  const dates = document.createElement("span");
+  dates.className = "person-dates";
+  dates.textContent = [node.birth,node.death].filter(Boolean).join(" – ");
+
+  const type = document.createElement("span");
+  type.className = "person-type";
+  type.textContent = node.type || "Aile kaydı";
 
   card.append(code,name);
-  if(dates.textContent)card.append(dates);
 
-  const status=document.createElement("span");
-  status.className="tree-status";
-  status.textContent=node.type||"Kayıt";
-  card.append(status);
+  if (dates.textContent) card.append(dates);
 
-  card.addEventListener("click",()=>{
-    selectedId=node.id;
-    document.querySelectorAll(".tree-card").forEach(el=>el.classList.remove("selected"));
+  card.append(type);
+
+  card.addEventListener("click",() => {
+    selectedId = node.id;
+    document.querySelectorAll(".person-card").forEach(el => el.classList.remove("selected"));
     card.classList.add("selected");
     showDetails(node);
   });
 
   li.append(card);
 
-  if(node.children&&node.children.length){
-    const toggle=document.createElement("button");
-    toggle.className="tree-toggle";
-    toggle.type="button";
-    toggle.textContent="−";
+  if (node.children && node.children.length) {
+    const toggle = document.createElement("button");
+    toggle.className = "tree-toggle";
+    toggle.type = "button";
+    toggle.textContent = "−";
     toggle.setAttribute("aria-label","Alt dalları aç veya kapat");
-    toggle.addEventListener("click",event=>{
+
+    toggle.addEventListener("click",event => {
       event.stopPropagation();
       li.classList.toggle("collapsed");
-      toggle.textContent=li.classList.contains("collapsed")?"+":"−";
+      toggle.textContent = li.classList.contains("collapsed") ? "+" : "−";
     });
+
     card.append(toggle);
 
-    const ul=document.createElement("ul");
-    node.children.forEach(child=>ul.append(createCard(child,depth+1)));
+    const ul = document.createElement("ul");
+
+    node.children.forEach(child => {
+      ul.append(createCard(child,depth+1));
+    });
+
     li.append(ul);
   }
+
   return li;
 }
 
-function renderTree(){
-  root.innerHTML="";
-  const ul=document.createElement("ul");
-  familyData.forEach(node=>ul.append(createCard(node,0)));
-  root.append(ul);
+function renderTree() {
+  treeRoot.innerHTML = "";
+
+  const ul = document.createElement("ul");
+
+  familyData.forEach(node => {
+    ul.append(createCard(node,0));
+  });
+
+  treeRoot.append(ul);
   applySearch();
 }
 
-function detailRow(label,value){
-  if(!value)return;
-  const row=document.createElement("div");
-  row.className="detail-row";
-  const title=document.createElement("span");
-  title.className="detail-label";
-  title.textContent=label;
-  const content=document.createElement("div");
-  content.className="detail-value";
-  content.textContent=value;
-  row.append(title,content);
-  detail.append(row);
+function addDetail(label,value) {
+  if (!value) return;
+
+  const row = document.createElement("div");
+  row.className = "detail-row";
+
+  const labelElement = document.createElement("span");
+  labelElement.className = "detail-label";
+  labelElement.textContent = label;
+
+  const valueElement = document.createElement("div");
+  valueElement.className = "detail-value";
+  valueElement.textContent = value;
+
+  row.append(labelElement,valueElement);
+  detailContent.append(row);
 }
 
-function showDetails(node){
-  detail.innerHTML="";
-  const emblem=document.createElement("div");
-  emblem.className="detail-emblem";
-  emblem.textContent="❖";
+function showDetails(node) {
+  detailContent.innerHTML = "";
 
-  const heading=document.createElement("h3");
-  heading.textContent=node.name;
+  const emblem = document.createElement("div");
+  emblem.className = "detail-emblem";
+  emblem.textContent = "❖";
 
-  const type=document.createElement("div");
-  type.className="detail-type";
-  type.textContent=node.type||"Aile kaydı";
+  const heading = document.createElement("h3");
+  heading.textContent = node.name;
 
-  const divider=document.createElement("div");
-  divider.className="detail-divider";
+  const type = document.createElement("div");
+  type.className = "detail-type";
+  type.textContent = node.type || "Aile kaydı";
 
-  detail.append(emblem,heading,type,divider);
-  detailRow("Kayıt kodu",node.code);
-  detailRow("Doğum tarihi",node.birth);
-  detailRow("Vefat tarihi",node.death);
-  detailRow("Baba",node.father);
-  detailRow("Anne",node.mother);
-  detailRow("Eşi",node.spouse);
-  detailRow("Yerleşim",node.location);
+  const divider = document.createElement("div");
+  divider.className = "detail-divider";
 
-  if(node.note){
-    const note=document.createElement("div");
-    note.className="detail-note";
-    note.textContent=node.note;
-    detail.append(note);
+  detailContent.append(emblem,heading,type,divider);
+
+  addDetail("Kayıt kodu",node.code);
+  addDetail("Doğum tarihi",node.birth);
+  addDetail("Vefat tarihi",node.death);
+  addDetail("Baba",node.father);
+  addDetail("Anne",node.mother);
+  addDetail("Eşi",node.spouse);
+  addDetail("Yerleşim",node.location);
+
+  if (node.note) {
+    const note = document.createElement("div");
+    note.className = "detail-note";
+    note.textContent = node.note;
+    detailContent.append(note);
   }
-  if(node.children&&node.children.length){
-    detailRow("Alt kayıt sayısı",String(node.children.length));
+
+  if (node.children && node.children.length) {
+    addDetail("Alt kayıt sayısı",String(node.children.length));
+  }
+
+  if (
+    !node.birth && !node.death &&
+    !node.father && !node.mother &&
+    !node.spouse && !node.location &&
+    !node.note && !node.children
+  ) {
+    const empty = document.createElement("div");
+    empty.className = "detail-note";
+    empty.textContent = "Bu kayıt için henüz ayrıntılı bilgi eklenmemiştir.";
+    detailContent.append(empty);
   }
 }
 
-function searchTree(){
-  const q=search.value.trim().toLocaleLowerCase("tr");
-  const all=[...root.querySelectorAll("li")];
-  let matches=0;
+function applySearch() {
+  const query = searchInput.value.trim().toLocaleLowerCase("tr");
+  const items = [...treeRoot.querySelectorAll("li")];
+  let matches = 0;
 
-  all.forEach(li=>{
+  items.forEach(li => {
     li.classList.remove("search-hidden");
-    if(!q)return;
-    const n=findNode(li.dataset.id);
-    const text=[
-      n.name,n.code,n.type,n.note,n.location,
-      n.father,n.mother,n.spouse
+
+    if (!query) return;
+
+    const node = findNode(li.dataset.id);
+
+    const content = [
+      node?.name,
+      node?.code,
+      node?.type,
+      node?.note,
+      node?.location,
+      node?.father,
+      node?.mother,
+      node?.spouse
     ].join(" ").toLocaleLowerCase("tr");
-    if(text.includes(q)){
+
+    if (content.includes(query)) {
       matches++;
-      let parent=li.parentElement.closest("li");
-      while(parent){
+
+      let parent = li.parentElement.closest("li");
+
+      while (parent) {
         parent.classList.remove("search-hidden","collapsed");
-        const btn=parent.querySelector(":scope > .tree-card .tree-toggle");
-        if(btn)btn.textContent="−";
-        parent=parent.parentElement.closest("li");
+
+        const toggle = parent.querySelector(":scope > .person-card .tree-toggle");
+        if (toggle) toggle.textContent = "−";
+
+        parent = parent.parentElement.closest("li");
       }
-    }else{
+    } else {
       li.classList.add("search-hidden");
     }
   });
-  noResults.style.display=q&&matches===0?"block":"none";
+
+  noResults.style.display = query && matches === 0 ? "block" : "none";
 }
 
-function applyZoom(){
-  stage.style.transform=`scale(${scale})`;
+function setZoom() {
+  treeStage.style.transform = `scale(${zoom})`;
 }
 
-document.getElementById("zoomIn").addEventListener("click",()=>{
-  scale=Math.min(1.6,scale+.1);
-  applyZoom();
+document.getElementById("zoomIn").addEventListener("click",() => {
+  zoom = Math.min(1.7,zoom+0.1);
+  setZoom();
 });
-document.getElementById("zoomOut").addEventListener("click",()=>{
-  scale=Math.max(.5,scale-.1);
-  applyZoom();
+
+document.getElementById("zoomOut").addEventListener("click",() => {
+  zoom = Math.max(0.45,zoom-0.1);
+  setZoom();
 });
-document.getElementById("zoomReset").addEventListener("click",()=>{
-  scale=1;
-  applyZoom();
-  search.value="";
-  selectedId=null;
+
+document.getElementById("zoomReset").addEventListener("click",() => {
+  zoom = 1;
+  setZoom();
+  searchInput.value = "";
+  selectedId = null;
   renderTree();
-  detail.innerHTML=`
+
+  detailContent.innerHTML = `
     <div class="detail-empty">
       <div class="detail-emblem">❖</div>
       <strong>Bir kayıt seçin</strong>
       <p>Soy ağacındaki kişi veya kol kartlarına dokunarak ayrıntıları görüntüleyebilirsiniz.</p>
     </div>`;
-  viewport.scrollTo({left:0,top:0,behavior:"smooth"});
-});
-search.addEventListener("input",searchTree);
 
-document.getElementById("jsonDownload").addEventListener("click",()=>{
-  const data=JSON.stringify(familyData,null,2);
-  const blob=new Blob([data],{type:"application/json;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="ispirler-ailesi-soy-agaci.json";
-  a.click();
-  URL.revokeObjectURL(url);
+  treeViewport.scrollTo({left:0,top:0,behavior:"smooth"});
+});
+
+document.getElementById("expandAll").addEventListener("click",() => {
+  document.querySelectorAll(".tree li").forEach(li => li.classList.remove("collapsed"));
+  document.querySelectorAll(".tree-toggle").forEach(btn => btn.textContent = "−");
+});
+
+document.getElementById("collapseAll").addEventListener("click",() => {
+  document.querySelectorAll(".tree li").forEach(li => {
+    if (li.querySelector(":scope > ul")) li.classList.add("collapsed");
+  });
+  document.querySelectorAll(".tree-toggle").forEach(btn => btn.textContent = "+");
+});
+
+document.getElementById("jsonDownload").addEventListener("click",() => {
+  const json = JSON.stringify(familyData,null,2);
+  const blob = new Blob([json],{type:"application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ispirler-ailesi-soy-agaci.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+
+searchInput.addEventListener("input",applySearch);
+
+/* Fare ile sürükleyerek ağacı yatay/dikey gezme */
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let scrollLeft = 0;
+let scrollTop = 0;
+
+treeViewport.addEventListener("mousedown",event => {
+  if (event.target.closest("button")) return;
+
+  dragging = true;
+  treeViewport.classList.add("dragging");
+  startX = event.pageX - treeViewport.offsetLeft;
+  startY = event.pageY - treeViewport.offsetTop;
+  scrollLeft = treeViewport.scrollLeft;
+  scrollTop = treeViewport.scrollTop;
+});
+
+window.addEventListener("mouseup",() => {
+  dragging = false;
+  treeViewport.classList.remove("dragging");
+});
+
+treeViewport.addEventListener("mouseleave",() => {
+  dragging = false;
+  treeViewport.classList.remove("dragging");
+});
+
+treeViewport.addEventListener("mousemove",event => {
+  if (!dragging) return;
+
+  event.preventDefault();
+
+  const x = event.pageX - treeViewport.offsetLeft;
+  const y = event.pageY - treeViewport.offsetTop;
+
+  treeViewport.scrollLeft = scrollLeft - (x-startX);
+  treeViewport.scrollTop = scrollTop - (y-startY);
 });
 
 renderTree();
 </script>
+
 </body>
 </html>
