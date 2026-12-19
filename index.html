@@ -1141,12 +1141,45 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
       return !hasParentInBranch && !isDisplayedBesideSpouse && !isSecondaryParentOnly;
     });
 
+    const personNodes = personRoots.map(person => buildPerson(person));
+    let displayedPeople = personNodes;
+    // Aile ağacındaki mevcut araştırma notuna göre Ali Kahya ile
+    // Yirik İbrahim Ağa, Yirik Ahmet Kahya (?) altında kardeş gösterilir.
+    // Baba bağlantısı kesinleşmediği için soru işareti ve açıklama korunur.
+    if (branch.name === "Kösepınarı") {
+      const ali = personNodes.find(person => person.name === "Ali Kahya");
+      const yirik = personNodes.find(person => person.name === "Yirik İbrahim Ağa");
+      if (ali && yirik) {
+        displayedPeople = [
+          ...personNodes.filter(person => person !== ali && person !== yirik),
+          {
+            id:"virtual-yirik-ahmet-kahya",
+            code:"K-KSP-ORTAK",
+            name:"Yirik Ahmet Kahya (?)",
+            type:"Aile büyüğü · bağlantı araştırılıyor",
+            note:"Ali Kahya ile Yirik İbrahim Ağa'nın ortak babası olduğu aile araştırmasında belirtilmektedir; bu bağlantı henüz kesin belgeyle doğrulanmamıştır.",
+            children:[
+              ali,
+              yirik,
+              {
+                id:"virtual-kosepinari-siblings",
+                code:"K-KSP-KARDES",
+                name:"Kardeşleri?",
+                type:"Araştırma notu",
+                note:"Başka kardeşlerin bulunduğuna ilişkin aile bilgisi vardır; isimleri ve soy bağlantıları henüz doğrulanmamıştır."
+              }
+            ]
+          }
+        ];
+      }
+    }
+
     return {
       id:"branch-" + branch.id, code:"KOL-" + branch.id.slice(-6),
       name:branch.name,
       type:branch.parent_id ? "Alt kol" : "Ana aile kolu",
       note:branchNote,
-      children:[...childBranches, ...personRoots.map(person => buildPerson(person)), ...pendingInBranch]
+      children:[...childBranches, ...displayedPeople, ...pendingInBranch]
     };
   }
 
