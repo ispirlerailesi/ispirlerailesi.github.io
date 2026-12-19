@@ -1054,7 +1054,7 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     const node = {
       id:"person-" + person.id, code:"KİŞİ-" + person.id.slice(-6),
       name:person.full_name,
-      type:person.death_date ? "Aile büyüğü" : "Aile ferdi",
+      type:["Ali Kahya","Yirik İbrahim Ağa","Etbaş Mehmet İspir"].includes(person.full_name) ? "Aile büyüğü" : "Aile ferdi",
       birth:formatLiveDate(person.birth_date),
       death:formatLiveDate(person.death_date),
       location:person.birth_place || "",
@@ -1177,7 +1177,9 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
     return {
       id:"branch-" + branch.id, code:"KOL-" + branch.id.slice(-6),
       name:branch.name,
-      type:branch.parent_id ? "Alt kol" : "Ana aile kolu",
+      type:matchingBranchPerson?.full_name === "Etbaş Mehmet İspir"
+        ? "Aile büyüğü"
+        : (branch.parent_id ? "Alt kol" : "Ana aile kolu"),
       note:branchNote,
       children:[...childBranches, ...displayedPeople, ...pendingInBranch]
     };
