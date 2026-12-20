@@ -4,53 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c22">
-<title>İspirler Ailesi | Geniş ve Köklü İspirler Ailemiz</title>
-<meta name="description" content="İspirler Ailesi dijital aile portalına hoş geldiniz. Ortak geçmişimizi, aile büyüklerimizin hatıralarını ve aile kollarımızı keşfedin.">
+<title>İspirler Ailesi</title>
+<meta name="description" content="Geniş ve Köklü İspirler Ailemiz. İspirler Ailesi dijital aile portalı.">
 <link rel="canonical" href="https://ispirlerailesi.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="İspirler Ailesi | Geniş ve Köklü İspirler Ailemiz">
+<meta property="og:title" content="İspirler Ailesi">
 <meta property="og:description" content="Kökümüz bir · Hatıramız ortak · Bağımız güçlü">
 <meta property="og:url" content="https://ispirlerailesi.github.io/">
 <meta property="og:image" content="https://ispirlerailesi.github.io/assets/images/kapak-masaustu.jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--gold:#e5cb8e;--gold-deep:#c5a15b;--green:#102c22}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
-body{min-height:100svh;overflow:hidden;background:var(--green);font-family:Inter,Arial,sans-serif;color:#fff}
-.welcome{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;min-height:100dvh;padding:28px 20px;text-align:center;overflow:hidden}
-.cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;background:#102c22}
-.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.welcome:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,15,12,.22) 0%,rgba(4,15,12,.18) 34%,rgba(4,15,12,.68) 100%)}
-.content{width:min(100%,850px);padding:clamp(22px,5vw,54px) 18px}
-.kicker{margin:0 0 15px;color:var(--gold);font-size:clamp(10px,1.5vw,13px);font-weight:700;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 2px 12px #000}
-h1{margin:0;color:#fff;font-family:Cinzel,Georgia,serif;font-size:clamp(35px,7.5vw,76px);font-weight:600;line-height:1.12;letter-spacing:.035em;text-shadow:0 4px 24px rgba(0,0,0,.65)}
-.tagline{margin:18px 0 32px;color:#f2e8d1;font-size:clamp(12px,2vw,17px);font-weight:500;letter-spacing:.08em;line-height:1.8;text-shadow:0 2px 12px #000}
-.enter{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:210px;min-height:54px;padding:15px 28px;border:1px solid var(--gold);border-radius:4px;background:linear-gradient(135deg,#e5cb8e,#c5a15b);color:#17291f;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.12em;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-.enter:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.45);filter:brightness(1.06)}
-.enter:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.arrow{font-size:19px;line-height:1}
-.footer-note{position:absolute;left:16px;right:16px;bottom:18px;color:rgba(255,255,255,.78);font-size:10px;letter-spacing:.08em;text-shadow:0 2px 8px #000}
-@media(max-width:600px){.welcome{padding:20px 14px}.cover img{object-position:center center}.content{padding:20px 10px}.tagline{margin:15px 0 26px;letter-spacing:.035em}.enter{min-width:190px;min-height:52px}.footer-note{bottom:12px;font-size:9px}}
-@media(prefers-reduced-motion:reduce){.enter{transition:none}}
+body{background:#102c22;overflow:hidden}
+.cover-link{display:block;width:100%;height:100%;height:100svh;cursor:pointer}
+.cover-link:focus-visible{outline:4px solid #e5cb8e;outline-offset:-6px}
+picture{display:block;width:100%;height:100%}
+picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 </style>
 </head>
 <body>
-<main class="welcome">
- <picture class="cover" aria-hidden="true">
+<a class="cover-link" href="./anasayfa/" aria-label="Siteye Giriş">
+ <picture>
   <source media="(max-width: 700px)" srcset="./assets/images/kapak-mobil.jpeg">
-  <img src="./assets/images/kapak-masaustu.jpeg" alt="">
+  <img src="./assets/images/kapak-masaustu.jpeg" alt="İspirler Ailesi — Siteye Giriş">
  </picture>
- <div class="content">
-  <p class="kicker">Geniş ve Köklü İspirler Ailemiz</p>
-  <h1>İspirler Ailesi</h1>
-  <p class="tagline">Kökümüz bir · Hatıramız ortak · Bağımız güçlü</p>
-  <a class="enter" href="./anasayfa/" aria-label="İspirler Ailesi sitesine giriş yap">SİTEYE GİRİŞ <span class="arrow" aria-hidden="true">→</span></a>
- </div>
- <div class="footer-note">Geçmişimizden geleceğimize, köklü aile bağlarımızla…</div>
-</main>
+</a>
 </body>
 </html>
