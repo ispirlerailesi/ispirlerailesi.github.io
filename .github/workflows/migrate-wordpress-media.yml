@@ -37,7 +37,7 @@ jobs:
 
           print(f"Found {len(found)} unique WordPress media URLs in {len(html_files)} HTML files.")
           downloaded = 0
-          failed = []
+          skipped = []
 
           for url in sorted(found):
               clean_url = url.rstrip(").,;")
@@ -48,8 +48,7 @@ jobs:
               relative_source = parsed.path.split(marker, 1)[1]
               relative_source = unquote(relative_source).lstrip("/")
               if not relative_source or ".." in Path(relative_source).parts:
-                  failed.append((clean_url, "unsafe or empty path"))
-                  continue
+                  raise ValueError(f"Unsafe or empty media path: {clean_url}")
               destination = media_root / parsed.netloc / relative_source
               destination.parent.mkdir(parents=True, exist_ok=True)
               try:
@@ -61,11 +60,12 @@ jobs:
                       data = response.read()
                       content_type = response.headers.get("Content-Type", "")
                   if not content_type.lower().startswith("image/"):
-                      raise ValueError(f"not an image ({content_type})")
+                      skipped.append((clean_url, f"not an image ({content_type})"))
+                      continue
                   destination.write_bytes(data)
                   downloaded += 1
               except Exception as exc:
-                  failed.append((clean_url, str(exc)))
+                  skipped.append((clean_url, str(exc)))
                   continue
 
               for page in html_files:
@@ -75,11 +75,12 @@ jobs:
                       page.write_text(page_text.replace(clean_url, local_path), encoding="utf-8")
 
           print(f"Downloaded {downloaded} image files.")
-          if failed:
-              print(f"{len(failed)} URLs could not be migrated:")
-              for url, reason in failed:
+          if skipped:
+              print(f"{len(skipped)} non-image or inaccessible URLs were left unchanged:")
+              for url, reason in skipped:
                   print(f"- {url}: {reason}")
-              raise SystemExit(1)
+          if downloaded == 0:
+              raise SystemExit("No images were downloaded; refusing to commit.")
           PY
 
       - name: Commit migrated media
