@@ -27,7 +27,7 @@ jobs:
 
           root = Path(".")
           media_root = root / "assets" / "wordpress-media"
-          pattern = re.compile(r'https?://[^\\s"\'<>]+?/wp-content/uploads/[^\\s"\'<>]+', re.IGNORECASE)
+          pattern = re.compile(r'https?://[^\s"\'<>]+?/wp-content/uploads/[^\s"\'<>]+', re.IGNORECASE)
           html_files = [p for p in root.rglob("*.html") if ".git" not in p.parts]
           found = set()
 
