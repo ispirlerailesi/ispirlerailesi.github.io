@@ -80,6 +80,8 @@ main{max-width:1320px;margin:auto;padding:0 22px 55px}.section{padding:54px 0 12
   gtag('js', new Date());
   gtag('config', 'G-7WHGYZVJ7W');
 </script>
+
+<style id="copy-protection">html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"],[contenteditable=""],[role="textbox"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}</style>
 </head>
 <body>
 <header class="site-header">
@@ -191,5 +193,7 @@ document.getElementById("copyLink").addEventListener("click",async()=>{
  catch(e){statusEl.textContent="Bağlantı: "+pageUrl;}
 });
 </script>
+
+<script id="copy-protection-script">(()=>{const editable=(el)=>!!(el&&el.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""],[role="textbox"]'));document.addEventListener("contextmenu",e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener("copy",e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener("cut",e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener("selectstart",e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener("dragstart",e=>{if(!editable(e.target))e.preventDefault()});document.addEventListener("keydown",e=>{if(editable(e.target))return;const k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&["c","x","u","s","p"].includes(k)){e.preventDefault();e.stopPropagation()}})})();</script>
 </body>
 </html>
