@@ -630,6 +630,9 @@ footer strong {
 .admin-status{padding:10px;margin:10px 0;border-radius:7px;background:#f2ecdf;color:#5d563f;font-size:12px}
 .admin-list{display:grid;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e5ddcc;border-radius:7px;font-size:12px}
 .login-backdrop{display:none;position:fixed;inset:0;z-index:1000;background:#081b14c9;align-items:center;justify-content:center;padding:16px}
+/* Yalnızca aileye bağlı kişi ekleme formunda dikey kaydırma */
+#contributionBackdrop.open{overflow-y:auto;align-items:flex-start;-webkit-overflow-scrolling:touch}
+#contributionBackdrop.open #contributionForm{margin:auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
 .login-backdrop.open{display:flex}.login-card{width:min(420px,100%);padding:24px;border:1px solid var(--gold);border-radius:13px;background:#fffdf8;box-shadow:0 20px 70px #0005}
 .login-card h2{margin-top:0;color:var(--green);font-family:Cinzel,Georgia,serif}.login-card p{color:#747667;font-size:12px;line-height:1.6}
 .pending-card .person-name::after{content:" · ONAY BEKLİYOR";display:block;margin-top:4px;font-size:8px;letter-spacing:.5px;color:#8a7542}
