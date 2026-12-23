@@ -1540,7 +1540,7 @@ async function reviewSuggestion(id,status){
  }
  await loadLiveFamilyData();await loadAdminData();adminMessage(status==="approved"?"Katkı onaylandı.":"Katkı reddedildi.");
 }
-async function initializeAdmin(){const {data}=await supabaseClient.auth.getSession();if(data.session)await verifyAdmin(data.session);}
+async function initializeAdmin(){const {data}=await supabaseClient.auth.getSession();if(data.session){await verifyAdmin(data.session);revealTree();}}
 initializeAdmin();
 
 const contributionBackdrop=document.getElementById("contributionBackdrop");
