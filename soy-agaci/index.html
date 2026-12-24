@@ -1852,7 +1852,13 @@ function createCard(node,depth) {
 
   const dates = document.createElement("span");
   dates.className = "person-dates";
-  dates.textContent = [node.birth,node.death].filter(Boolean).join(" – ");
+  dates.textContent = node.birth && node.death
+    ? node.birth + " – " + node.death
+    : node.birth
+      ? "Doğum: " + node.birth
+      : node.death
+        ? "Vefat: " + node.death
+        : "";
 
   const type = document.createElement("span");
   type.className = "person-type";
