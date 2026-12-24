@@ -433,6 +433,16 @@ main {
   line-height:1.5;
 }
 
+.person-role {
+  display:block;
+  margin-top:4px;
+  color:#8a7542;
+  font-size:9px;
+  font-weight:600;
+  line-height:1.45;
+}
+.root-card .person-role,.main-card .person-role {color:var(--gold-light)}
+
 .person-dates {
   display:block;
   margin-top:6px;
@@ -1477,6 +1487,101 @@ function buildLiveFamilyTree(branches, persons, relationships, pendingSuggestion
         }]
       }]
     }];
+    harputNode.children.push({
+      id:"haci-balos-ailesi",
+      code:"H-HRP-BAL-001",
+      name:"Hacı Baloş ailesi",
+      type:"Aile büyüğü",
+      location:"Harput",
+      role:"Harput'un tanınmış ailelerinden",
+      note:"Sunguroğlu'nun Harput aileleri arasında ayrı başlık altında ele aldığı Hacı Baloş ailesi. Aşağıda Asaf Ağa ve küçük kardeşi Mehmed Arif Ağa'nın aile kolları gösterilmiştir.",
+      children:[
+        {
+          id:"ispirzade-asaf-aga",
+          code:"H-HRP-BAL-002",
+          name:"İspirzade Asaf Ağa",
+          type:"Aile ferdi",
+          location:"Harput",
+          role:"Kaymakamlık ve mutasarrıflık görevleri",
+          note:"Mehmed Arif Ağa'nın büyük kardeşidir. Sunguroğlu, bazı kaymakamlık ve mutasarrıflıklarda bulunduğunu aktarır. Doğum ve ölüm tarihleri kaynakta belirtilmemiştir.",
+          children:[
+            {
+              id:"mustafa-aga-asaf",
+              code:"H-HRP-BAL-003",
+              name:"Mustafa Ağa",
+              type:"Aile ferdi",
+              role:"Asaf Ağa'nın oğlu",
+              note:"Sunguroğlu'nun kaydında Asaf Ağa'nın oğullarından biri olarak geçer. Doğum, ölüm ve görev bilgisi henüz tespit edilemedi."
+            },
+            {
+              id:"tayyar-tayfur-bey",
+              code:"H-HRP-BAL-004",
+              name:"Tayyar Bey / Tayfur Bey",
+              type:"Aile ferdi",
+              role:"Asaf Ağa'nın oğlu",
+              note:"Sunguroğlu'nun II. cilt s.353'teki aile kaydında Tayyar Bey, s.439'daki kayıtta Tayfur Bey yazımı geçer. İki yazım aynı aile ferdine işaret ediyor olabilir; bu nedenle iki biçim birlikte korunmuştur. Doğum ve ölüm tarihleri henüz tespit edilemedi."
+            }
+          ]
+        },
+        {
+          id:"mehmed-arif-aga-haci-balos",
+          code:"H-HRP-BAL-005",
+          name:"Mehmed Arif Ağa",
+          type:"Aile ferdi",
+          death:"1895",
+          location:"Harput",
+          role:"Belediye reisi · Vilâyet İdare Meclisi azası · Askerî müteahhit",
+          note:"Asaf Ağa'nın küçük kardeşidir. Harput mektep ve medreselerinde tahsil gördü. Harput Belediye Reisliği ve Vilâyet İdare Meclisi üyeliği yaptı; rütbe-i sâlise ile taltif edildi. Ömrünün sonuna kadar askerî müteahhitlik yaptı. Ağa Mahallesi'ndeki evini harem ve selâmlıklı büyük bir konak olarak yeniden yaptırdı, çeşitli köylerde arazi satın aldı. 1895'te vefat etti.",
+          children:[
+            {
+              id:"ismail-aga-mehmed-arif",
+              code:"H-HRP-BAL-006",
+              name:"İsmail Ağa",
+              type:"Aile ferdi",
+              role:"Mehmed Arif Ağa'nın oğlu",
+              note:"Sunguroğlu'nun kaydında Mehmed Arif Ağa'nın oğullarından biri olarak geçer. Doğum, ölüm ve görev bilgisi henüz tespit edilemedi."
+            },
+            {
+              id:"mehmed-bey-baloszade",
+              code:"H-HRP-BAL-007",
+              name:"Mehmed Bey (Hacı Mehmet Bey / Baloşzade)",
+              type:"Aile ferdi",
+              birth:"1877",
+              death:"14.10.1953",
+              location:"Harput",
+              role:"Tüccar · Ticaret Odası Reisi · Meclis-i Mebusan Mebusu",
+              note:"Mehmed Arif Ağa'nın oğludur. Harput Rüştiyesi'nde öğrenim gördü; babasının ticaret ve müteahhitlik işlerinde yetişti. 1907'de Vilâyet Ticaret Odası reisliği yaptı. Meclis-i Mebusan'da 5 Nisan–23 Temmuz 1912 arasında Mamuretülaziz, 15 Şubat 1913–21 Aralık 1918 arasında Dersim mebusu olarak görev yaptı. İstanbul'un işgalinden sonra Malta'ya sürüldü; 10 Aralık 1921'de serbest kalarak Elazığ'a döndü. Siyaseti bırakarak Erzürük köyündeki çiftliğini geliştirdi. 14 Ekim 1953'te vefat etti.",
+              children:[
+                {
+                  id:"recai-balos",
+                  code:"H-HRP-BAL-008",
+                  name:"Recai Baloş",
+                  type:"Aile ferdi",
+                  role:"Ticaret ve taahhüt işleri",
+                  note:"Mehmed Bey'in oğludur. Kardeşleri Nasuhi ve Orhan ile birlikte Baloş soyadını aldı; üç kardeş de ticaret ve taahhüt işleriyle uğraştı."
+                },
+                {
+                  id:"nasuhi-balos",
+                  code:"H-HRP-BAL-009",
+                  name:"Nasuhi Baloş",
+                  type:"Aile ferdi",
+                  role:"Ticaret ve taahhüt işleri",
+                  note:"Mehmed Bey'in oğludur. Kardeşleri Recai ve Orhan ile birlikte Baloş soyadını aldı; üç kardeş de ticaret ve taahhüt işleriyle uğraştı."
+                },
+                {
+                  id:"orhan-balos",
+                  code:"H-HRP-BAL-010",
+                  name:"Orhan Baloş",
+                  type:"Aile ferdi",
+                  role:"Ticaret ve taahhüt işleri",
+                  note:"Mehmed Bey'in oğludur. Kardeşleri Recai ve Nasuhi ile birlikte Baloş soyadını aldı; üç kardeş de ticaret ve taahhüt işleriyle uğraştı."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    });
   }
 
   const assignedSuggestionIds = new Set(pendingSuggestions
@@ -1754,6 +1859,12 @@ function createCard(node,depth) {
   type.textContent = node.type || "Aile kaydı";
 
   card.append(code,name);
+  if (node.role) {
+    const role = document.createElement("span");
+    role.className = "person-role";
+    role.textContent = node.role;
+    card.append(role);
+  }
 
   if (dates.textContent) card.append(dates);
 
@@ -1880,6 +1991,7 @@ function showDetails(node) {
   detailContent.append(emblem,heading,type,divider);
 
   addDetail("Kayıt kodu",node.code);
+  addDetail("Görev / unvan",node.role);
   if (node.isPendingSuggestion) addDetail("Kayıt durumu","Yönetici onayı bekliyor · Saydam kart");
   if (node.relationshipType) addDetail("Önerilen bağ",node.relationshipType==="parent_of"?"Bu kişi üst soy olarak önerildi":node.relationshipType==="child_of"?"Bu kişi alt soy olarak önerildi":"Eş olarak önerildi");
   addDetail("Doğum tarihi",node.birth);
